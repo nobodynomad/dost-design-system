@@ -57,6 +57,10 @@ a:not([class]),
 	--link-fg-color: #{get-token("color", "foreground", "link", "on-emphasis", "rest")};
 	--link-underline: underline;
 
+	&:focus-visible {
+		@include focus-visible-emphasis;
+	}
+
 	// Hover state
 	&:hover {
 		--link-fg-color: #{get-token("color", "foreground", "link", "on-emphasis", "hover")};

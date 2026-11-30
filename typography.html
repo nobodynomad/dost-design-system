@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Типографика DOST — единая шкала</title>
   <meta name="description" content="Единая шкала Bounded для всех страниц DOST: размеры, начертания, интервалы и адаптивные стили.">
-  <link rel="stylesheet" href="www/themes/morph/assets/styles/main.css?v=3">
-  <link rel="stylesheet" href="typography.css?v=6">
+  <link rel="stylesheet" href="www/themes/morph/assets/styles/main.css?v=9">
+  <link rel="stylesheet" href="typography.css?v=9">
   <script type="module" src="typography.mjs?v=1"></script>
+  <script src="palette-sync.js" defer></script>
 </head>
 <body>
   <header class="type-header">
@@ -27,9 +28,9 @@
       <p>Девять стилей Bounded для текущей страницы и новых разделов сайта. Каждый стиль объединяет размер, начертание, межстрочный и межбуквенный интервалы. Размеры ниже указаны в&nbsp;px и берутся из общих стилей проекта.</p>
     </div>
     <section class="type-weights" aria-label="Начертания Bounded">
-      <div class="type-weight type-weight--light"><p class="type-weight__name">Light 300</p><p class="type-weight__use">Основной текст и значения в таблицах. Сохраняем Light с учётом плотного рисунка Bounded.</p></div>
-      <div class="type-weight type-weight--regular"><p class="type-weight__name">Regular 400</p><p class="type-weight__use">Подзаголовки, параметры, подписи и элементы интерфейса.</p></div>
-      <div class="type-weight type-weight--semibold"><p class="type-weight__name">Semibold 600</p><p class="type-weight__use">Только заголовок страницы и крупные названия разделов.</p></div>
+      <div class="type-weight type-weight--light"><p class="type-weight__name">Light 300</p><p class="type-weight__use">Основной текст и строки таблиц. В формах — введённые значения, плейсхолдеры и подписи над полями.</p></div>
+      <div class="type-weight type-weight--regular"><p class="type-weight__name">Regular 400</p><p class="type-weight__use">Подзаголовки, крупные параметры, кнопки, вкладки и заголовки столбцов.</p></div>
+      <div class="type-weight type-weight--medium"><p class="type-weight__name">Medium 500</p><p class="type-weight__use">Только заголовок страницы и крупные названия разделов.</p></div>
     </section>
     <div class="type-toolbar">
       <p class="type-toolbar__label">Размер образцов</p>
@@ -61,7 +62,7 @@
         </article>
         <article class="type-row" data-type-role="metric" id="type-metric">
           <div class="type-role"><h3>Крупный параметр</h3><p>Значения характеристик и размеры</p><p class="type-token">text-metric</p></div>
-          <div class="type-preview" data-type-viewport="desktop"><p class="type-sample text-metric">до 1 045 кг</p></div>
+          <div class="type-preview" data-type-viewport="desktop"><p class="type-sample text-metric">до 1 110 кг</p></div>
           <div class="type-metrics"><dl class="type-sizes"><div class="type-size--desktop"><dt>Десктоп</dt><dd data-size="desktop">—</dd></div><div class="type-size--tablet"><dt>Планшет</dt><dd data-size="tablet">—</dd></div><div class="type-size--mobile"><dt>Телефон</dt><dd data-size="mobile">—</dd></div></dl><p class="type-reading" data-reading>Значения загружаются из общей шкалы.</p></div>
         </article>
         <article class="type-row" data-type-role="body" id="type-body">
@@ -70,7 +71,7 @@
           <div class="type-metrics"><dl class="type-sizes"><div class="type-size--desktop"><dt>Десктоп</dt><dd data-size="desktop">—</dd></div><div class="type-size--tablet"><dt>Планшет</dt><dd data-size="tablet">—</dd></div><div class="type-size--mobile"><dt>Телефон</dt><dd data-size="mobile">—</dd></div></dl><p class="type-reading" data-reading>Значения загружаются из общей шкалы.</p></div>
         </article>
         <article class="type-row" data-type-role="body-small" id="type-body-small">
-          <div class="type-role"><h3>Текст в таблицах</h3><p>Значения в строках характеристик</p><p class="type-token">text-body-small</p></div>
+          <div class="type-role"><h3>Текст в таблицах</h3><p>Названия и значения параметров в строках характеристик</p><p class="type-token">text-body-small</p></div>
           <div class="type-preview" data-type-viewport="desktop"><p class="type-sample text-body-small">6 207–6 230 × 2 068 × 2 376–2 735 мм</p></div>
           <div class="type-metrics"><dl class="type-sizes"><div class="type-size--desktop"><dt>Десктоп</dt><dd data-size="desktop">—</dd></div><div class="type-size--tablet"><dt>Планшет</dt><dd data-size="tablet">—</dd></div><div class="type-size--mobile"><dt>Телефон</dt><dd data-size="mobile">—</dd></div></dl><p class="type-reading" data-reading>Значения загружаются из общей шкалы.</p></div>
         </article>
@@ -85,7 +86,7 @@
           <div class="type-metrics"><dl class="type-sizes"><div class="type-size--desktop"><dt>Десктоп</dt><dd data-size="desktop">—</dd></div><div class="type-size--tablet"><dt>Планшет</dt><dd data-size="tablet">—</dd></div><div class="type-size--mobile"><dt>Телефон</dt><dd data-size="mobile">—</dd></div></dl><p class="type-reading" data-reading>Значения загружаются из общей шкалы.</p></div>
         </article>
         <article class="type-row" data-type-role="control" id="type-control">
-          <div class="type-role"><h3>Текст поля ввода</h3><p>Ввод, выбор, текстовые поля и небольшие заголовки форм</p><p class="type-token">text-control</p></div>
+          <div class="type-role"><h3>Текст поля ввода</h3><p>Введённый текст и выбранные значения в списках</p><p class="type-token">text-control</p></div>
           <div class="type-preview" data-type-viewport="desktop"><p class="type-sample text-control">Поиск по сайту</p></div>
           <div class="type-metrics"><dl class="type-sizes"><div class="type-size--desktop"><dt>Десктоп</dt><dd data-size="desktop">—</dd></div><div class="type-size--tablet"><dt>Планшет</dt><dd data-size="tablet">—</dd></div><div class="type-size--mobile"><dt>Телефон</dt><dd data-size="mobile">—</dd></div></dl><p class="type-reading" data-reading>Значения загружаются из общей шкалы.</p></div>
         </article>

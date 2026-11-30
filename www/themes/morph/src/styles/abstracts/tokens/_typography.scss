@@ -8,18 +8,18 @@ $font-family: ("base": $font-base, "heading": $font-heading, "code": $font-code)
 $type-tablet-breakpoint: 75rem;
 $type-mobile-breakpoint: 47.5rem;
 
-// Bounded's Light body is an explicit brand choice; labels remain Regular.
+// Field values use Bounded Light along with body copy.
 // Add or change a role here, never introduce a page-specific size.
 $type-styles: (
-    "display": ("size": 3rem, "tablet-size": 2.5rem, "mobile-size": 1.75rem, "weight": 600, "leading": 1.15, "mobile-leading": 1.4, "tracking": -.02em),
-    "title": ("size": 2.5rem, "tablet-size": 2rem, "mobile-size": 1.5rem, "weight": 600, "leading": 1.2, "tracking": -.02em),
+    "display": ("size": 3rem, "tablet-size": 2.5rem, "mobile-size": 1.75rem, "weight": 500, "leading": 1.15, "mobile-leading": 1.4, "tracking": -.02em),
+    "title": ("size": 2.5rem, "tablet-size": 2rem, "mobile-size": 1.5rem, "weight": 500, "leading": 1.2, "tracking": -.02em),
     "heading": ("size": 1.5rem, "mobile-size": 1.25rem, "weight": 400, "leading": 1.4, "tracking": -.01em),
     "metric": ("size": 1.5rem, "mobile-size": 1.25rem, "weight": 400, "leading": 1.3, "tracking": -.01em),
     "body": ("size": 1rem, "weight": 300, "leading": 1.6, "tracking": 0em),
     "body-small": ("size": .875rem, "weight": 300, "leading": 1.6, "tracking": 0em),
     "label": ("size": .875rem, "weight": 400, "leading": 1.5, "tracking": 0em),
     "caption": ("size": .8125rem, "weight": 400, "leading": 1.5, "tracking": 0em),
-    "control": ("size": 1rem, "weight": 400, "leading": 1.5, "tracking": 0em),
+    "control": ("size": 1rem, "weight": 300, "leading": 1.5, "tracking": 0em),
 );
 
 @mixin text-style($role) {
@@ -37,5 +37,5 @@ $font-size: (
     "xl": var(--type-title-size),
     "2xl": var(--type-display-size),
 );
-$font-weight: ("light": 300, "normal": 400, "medium": 400, "semibold": 600, "bold": 600);
+$font-weight: ("light": 300, "normal": 400, "medium": 500, "semibold": 500, "bold": 500);
 $leading: ("none": 1, "sm": 1.4, "md": 1.5, "lg": 1.6);

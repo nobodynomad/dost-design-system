@@ -1,0 +1,25 @@
+.hero h1 { max-width: min(100%, 48rem); }
+.hero__subtitle { display: block; }
+.specifications__item { padding: 24px; }
+.configurations { gap: 40px; }
+.comfort { gap: 24px; }
+.flatbed-cargo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; margin-top: 44px; }
+.flatbed-cargo__image { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.flatbed-cargo__details { display: flex; flex-direction: column; padding: 24px; background: var(--clr-background-neutral-2-rest); }
+.flatbed-cargo__details .cargo__specs { flex: none; margin-top: 28px; padding: 0; }
+.flatbed-cargo__details .cargo__specs > div:not(:first-child) { padding-top: 24px; }
+.flatbed-cargo__details .cargo__specs > div:not(:last-child) { padding-bottom: 24px; }
+.flatbed-technical-visual { flex-direction: column; align-items: center; }
+.flatbed-technical-visual figcaption { margin-top: 24px; color: var(--clr-foreground-neutral-2); }
+@media (max-width: 75rem) {
+  .flatbed-cargo { grid-template-columns: 1fr; }
+  .flatbed-cargo__image { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 760px) {
+  .flatbed-cargo { margin-top: 32px; }
+  .hero__codes { white-space: normal; }
+  .technical-table tbody th { width: 50%; }
+}
+@media (max-width: 440px) {
+  .flatbed-height-unit { display: block; }
+}

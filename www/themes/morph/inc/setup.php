@@ -136,7 +136,9 @@ function morph_enqueue_scripts() {
 
 	// Theme scripts/styles
 	wp_enqueue_script( 'morph', MORPH_SCRIPTS_URI . '/main.js', [], MORPH_THEME_VERSION, true );
-	wp_enqueue_style( 'morph', MORPH_STYLES_URI . '/main.css', [], MORPH_THEME_VERSION, 'all' );
+	$stylesheet = MORPH_STYLES_DIR . '/main.css';
+	$style_version = is_file( $stylesheet ) ? (string) filemtime( $stylesheet ) : MORPH_THEME_VERSION;
+	wp_enqueue_style( 'morph', MORPH_STYLES_URI . '/main.css', [], $style_version, 'all' );
 }
 add_action( 'wp_enqueue_scripts', 'morph_enqueue_scripts' );
 

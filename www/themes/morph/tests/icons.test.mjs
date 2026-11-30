@@ -10,7 +10,7 @@ const names = readdirSync(new URL(`${theme}src/images/icons/`, root))
 const sprite = read(`${theme}assets/images/sprite.svg`);
 const symbols = new Set([...sprite.matchAll(/<symbol\b[^>]*\bid="([^"]+)"/g)].map((match) => match[1]));
 
-test('the Fluent source SVGs build into a complete sprite without external content', () => {
+test('the source SVGs build into a complete sprite without external content', () => {
   assert.deepEqual([...symbols].sort(), names.map((name) => `icon-${name}`).sort());
   assert.match(read(`${theme}src/images/icons/LICENSE`), /Copyright \(c\) 2020 Microsoft Corporation/);
   assert.equal(read(`${theme}assets/images/LICENSE`), read(`${theme}src/images/icons/LICENSE`));
@@ -38,6 +38,6 @@ test('all page, PHP and dynamic component icon references resolve to the shared 
   const input = read(`${theme}src/scripts/components/input-text.js`);
   for (const [, id] of input.matchAll(/['"](icon-[a-z-]+(?:regular|filled))['"]/g)) assert.ok(symbols.has(id), id);
   for (const platform of ['Facebook', 'Instagram', 'YouTube']) {
-    assert.ok(read('dost-model.html').includes(`<span>${platform}</span>`), 'Generic social icons need visible platform names');
+    assert.ok(read('dost-model.html').includes(`<span>${platform}</span>`), 'Social icons need visible platform names');
   }
 });

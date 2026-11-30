@@ -1,7 +1,7 @@
 @use "../abstracts/functions/get-token" as *;
 @use "../abstracts/tokens/typography" as type;
 
-@each $name, $weight in ("Light": 300, "Regular": 400, "SemiBold": 600) {
+@each $name, $weight in ("Light": 300, "Regular": 400, "Medium": 500) {
 	@font-face {
 		font-family: "Bounded";
 		src: url("../fonts/Bounded-#{$name}.otf") format("opentype");
@@ -63,10 +63,16 @@ h4,
 h5,
 h6 {
 	@include type.text-style("control");
+	font-weight: var(--type-label-weight);
 }
 
 /* 2.2 INLINE TEXT
 /––––––––––––––––––––––––------------ */
+::placeholder {
+	color: get-token("color", "foreground", "neutral", 3);
+	opacity: 1;
+}
+
 strong,
 b {
 	font-weight: get-token("font-weight", "normal");
@@ -98,7 +104,7 @@ code {
 	padding: get-token("space", 025) get-token("space", 050);
 	@include type.text-style("label");
 	font-family: get-token("font-family", "code");
-	color: var(--color-text-code);
+	color: get-token("color", "foreground", "neutral", 1);
 	background-color: get-token("color", "background", "neutral", 2, "rest");
 	border-radius: get-token("border-radius", "sm");
 }

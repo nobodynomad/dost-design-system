@@ -9,7 +9,7 @@
 	padding-block: get-token("space", 050);
 	padding-inline: get-token("space", 100);
 	@include type.text-style("caption");
-	color: get-token("color", "foreground", "on-emphasis");
+	color: get-token("color", "foreground", "inverted");
 	background-color: get-token("color", "background", "inverted");
 	border-radius: get-token("border-radius", "sm");
 	opacity: 0;

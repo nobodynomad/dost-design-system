@@ -14,7 +14,7 @@
 	padding: get-token("space", 100);
 	cursor: text;
 	background-color: get-token("color", "background", "neutral", 1, "rest");
-	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 2);
+	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "sm");
 
 	// Focus state

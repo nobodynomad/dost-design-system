@@ -1,6 +1,6 @@
-# DOST — страница фургона и дизайн-система
+# DOST — сайт на русском и узбекском языках
 
-[Скачать страницу одним HTML-файлом](https://github.com/nobodynomad/dost-design-system/releases/latest/download/dost-model-standalone.html). Откройте скачанный файл в браузере. Фотографии, шрифты, меню и вкладки работают без интернета. В автономной копии заявки на звонок не отправляются.
+[Скачать весь сайт одним HTML-файлом](https://github.com/nobodynomad/dost-design-system/releases/latest/download/dost-pages.html) или [скачать страницу фургона отдельно](https://github.com/nobodynomad/dost-design-system/releases/latest/download/dost-model-standalone.html). Откройте скачанный файл в браузере. Фотографии, шрифты, меню и вкладки работают без интернета. Для смены языка используйте переключатель RU / UZ в меню сайта.
 
 Для просмотра полной версии с приёмом заявок запустите проект на своём компьютере.
 
@@ -10,7 +10,37 @@ cd dost-design-system
 python3 scripts/preview.py
 ```
 
-Откройте [страницу фургона](http://127.0.0.1:4173/dost-model.html), [дизайн-систему](http://127.0.0.1:4173/design-system.html) или [шкалу типографики](http://127.0.0.1:4173/typography.html). Заявки сохраняются в локальной базе на компьютере, где запущен сервер. Команда `python3 scripts/export_model.py` обновляет автономный HTML после правок.
+Откройте [главную DOST](http://127.0.0.1:4173/), [страницу фургона](http://127.0.0.1:4173/dost-model.html), [страницу бортового автомобиля](http://127.0.0.1:4173/dost-flatbed.html), [страницу автобуса](http://127.0.0.1:4173/dost-bus.html), [шасси и спецтехнику](http://127.0.0.1:4173/dost-special.html), [контакты](http://127.0.0.1:4173/dost-contacts.html), [дилеров](http://127.0.0.1:4173/dost-dealers.html), [дизайн-систему](http://127.0.0.1:4173/design-system.html) или [шкалу типографики](http://127.0.0.1:4173/typography.html). Заявки на обратный звонок со страниц моделей, «Контакты» и «Сервис и гарантия» сохраняются на компьютере, где запущен сервер. Отправка заявки со страницы спецтехники пока не подключена.
+
+Для отправки страницы бортового автомобиля, автобуса или спецтехники используйте `dost-flatbed-standalone.html`, `dost-bus-standalone.html` или `dost-special-standalone.html`: изображения, шрифты и меню встроены в файл, а заявки в автономной копии не отправляются.
+
+Галереи бортового автомобиля, фургона и автобуса используют каталожные изображения DOST и ракурсы, сгенерированные по их образцам. Сгенерированные кадры — визуализации; детали автомобилей нужно сверить с утверждёнными фотографиями. [Источники и описание изображений](model-assets/gallery/README.md).
+
+В отдельных автономных страницах ссылки на юридические документы ведут к соответствующим HTML-файлам проекта. Для переходов между ними в одном автономном файле используйте `dost-pages.html`.
+
+Для просмотра всех готовых страниц с переходами между ними используйте один файл `dost-pages.html`. Он открывается с главной страницы и содержит все страницы, изображения и шрифты. Для просмотра достаточно браузера. При сборке на macOS фотографии сжимаются, а прозрачные изображения и схемы сохраняются без изменений. Заявки в этой копии не отправляются.
+
+Язык сайта переключается в меню RU/UZ. Эта настройка сохраняется при переходах между страницами и работает в `dost-pages.html` без сети.
+
+Политика конфиденциальности, публичная оферта и согласие на обработку данных доступны на русском и узбекском. Ссылки на документы находятся в подвале и формах. Текущие формы и сервер не фиксируют отметки и редакции согласия и оферты, описанные в документах; перед использованием их нужно согласовать с фактической работой сайта.
+
+На главной можно подобрать машину по задаче, обратиться к специалисту и перейти к сервису. На странице «О компании DOST» собраны история проекта Jizzakh Commercial Vehicles, архивная фотография стенда DOST в Ташкенте и сведения о заводе в Джизаке. [Главная](dost-home.html) · [О компании DOST](dost-about.html) · [Источники, фотографии и референсы](dost-about-research.md)
+
+На странице «Новости» собраны три публикации DOST за 2026 год и материал компании о выставке «Иннопром» за 2025 год. Статьи адаптированы для проекта и доступны в общем файле без сети. [Новости DOST](https://dostauto.uz/news/?lang=ru) · [Материал Jizzakh Commercial Vehicles](https://uznews.uz/ru/news/81340)
+
+На странице «Сервис и гарантия» владелец может заказать обратный звонок, чтобы уточнить адрес мастерской или условия гарантии для своей модели. Описание обслуживания и фотография взяты со страницы сервиса марки, телефон и почта — из официальных контактов. [Локальная страница](http://127.0.0.1:4173/dost-service.html) · [Сервис DOST](https://dostauto.uz/service/?lang=ru) · [Контакты DOST](https://dostauto.uz/contacts/?lang=ru)
+
+На странице «Дилеры» партнеры могут написать в DOST или открыть форму на сайте марки, а покупатели — уточнить контакты дилера по телефону. Сведения о сотрудничестве взяты из материалов производителя. Изображения на первом экране и в разделе о дилерах созданы по образцам автомобилей DOST, сцены сгенерированы. [Страница дилеров](https://dostauto.uz/dealer/?lang=ru) · [Публикация DOST о партнерстве](https://dostauto.uz/news/dost_dilerligi_boyicha_hamkorlik_bozorning.html?lang=ru)
+
+Телефон, почта и название бизнес-центра взяты со [страницы контактов DOST](https://dostauto.uz/contacts/?lang=ru). Точку на схеме сверили с [карточкой «Kayan» в Яндекс Картах](https://yandex.uz/maps/org/kayan/17224211441/?lang=ru) и адресом на [сайте бизнес-центра](https://kayan-bc.uz/). Схема района построена по [данным OpenStreetMap](https://www.openstreetmap.org/copyright) и встроена в общий файл.
+
+В проекте используется палитра Morph × Ant Design с акцентом `#007A66`, 14 нейтральными оттенками и четырьмя шкалами статусов. По умолчанию сообщения используют ступени 0 для фона, 2 для обводки и 5 для текста и иконок. [Открыть примерку](http://127.0.0.1:4173/colors-morph-ant.html#try).
+
+Для редактирования установите зависимости командой `npm ci --prefix www/themes/morph` и запустите локальный сервер. В разделе «Шкалы цветов» нажмите на цветной образец, введите HEX и нажмите «Сохранить». Новый цвет получат все токены этой ступени. Кнопка «Вернуть исходный» восстановит её цвет по умолчанию. [Открыть шкалы](http://127.0.0.1:4173/colors-morph-ant.html#scales).
+
+Чтобы переназначить отдельный токен, выберите ступень в его строке. Пункт «По настройке темы» возвращает исходное назначение. Редактор записывает изменения в `www/themes/morph/src/styles/abstracts/tokens/_palette-assignments.scss` и обновляет стили, палитру и автономные страницы автомобилей. [Открыть редактор токенов](http://127.0.0.1:4173/colors-morph-ant.html#tokens).
+
+Базовые шкалы и назначения темы находятся в `www/themes/morph/src/styles/abstracts/tokens/_theme-default.scss`. После ручной правки исходников из корня проекта запустите `npm run build --prefix www/themes/morph`, затем `node scripts/export_colors.mjs`, `python3 scripts/export_model.py` и `python3 scripts/export_site.py`. Для передачи коллегам достаточно готового `colors-morph-ant.html`. Примерка в этом файле работает без сервера.
 
 Проект основан на [MORPH WordPress Starter Theme](https://github.com/arthursatarov/morph-wp-starter-theme). Инструкции для разработки темы приведены ниже.
 
@@ -187,9 +217,9 @@ The project includes the **Morph** starter theme - a comprehensive design system
 
 From the repository root, run `python3 scripts/preview.py` and open `http://127.0.0.1:4173/design-system.html` to view the DOST brand and Morph components without WordPress. The DOST color tokens, Bounded fonts, logos, and patterns are also available in `www/themes/morph/src` for use in the theme.
 
-All pages and components use the local Microsoft Fluent icon set from [Fluenticons](https://github.com/coltongriffith/fluenticons). The 100 selected SVGs, pinned source version, license and rules for adding icons are in `www/themes/morph/src/images/icons`. Use the existing `.icon` component and shared `assets/images/sprite.svg`; the gallery is at `design-system.html#icons`. Regular is the default, with Filled for feedback states. The icons load locally without a CDN dependency.
+All pages and components use the local Microsoft Fluent icon set from [Fluenticons](https://github.com/coltongriffith/fluenticons). The 101 selected SVGs, pinned source version, license and rules for adding icons are in `www/themes/morph/src/images/icons`. Use the existing `.icon` component and shared `assets/images/sprite.svg`; the gallery is at `design-system.html#icons`. Regular is the default, with Filled for feedback states. The icons load locally without a CDN dependency.
 
-Open `dost-model.html` to preview the vehicle model page. The brochure button demonstrates the pressed state. Vehicle imagery and specifications in this prototype are for design review. Cabin height is an estimate.
+Open `dost-model.html` to preview the vehicle model page. The brochure and credit controls are temporarily hidden. Vehicle imagery and specifications in this prototype are for design review.
 
 The local model preview accepts callback requests at `POST /api/callback`. To review submitted names and phone numbers on the Mac, run `sqlite3 -header -column ~/.local/share/dost-model/callbacks.sqlite3 'SELECT received_at, name, phone FROM callbacks ORDER BY id DESC'`. The database is outside the web directory.
 
@@ -199,7 +229,7 @@ For every new DOST page, load `www/themes/morph/assets/styles/main.css` and use 
 
 The only source of typography values is `www/themes/morph/src/styles/abstracts/tokens/_typography.scss`. Each role pairs size, weight, unitless line-height, and tracking. Change a role there and rebuild; do not introduce independent font sizes or weights in page styles. Legacy `font-size` tokens are compatibility aliases to this scale.
 
-Bounded intentionally uses Light (300) for body copy and table values because of its dense letterforms; this is an explicit user-approved exception to the general small-text weight recommendation. Regular (400) is used for labels, controls, metrics, and internal headings. Semibold (600) is reserved for the page title and section titles. Desktop, tablet, and mobile typography breakpoints are 1200px and 760px at the default browser font size; sizes are stored in rem and stop growing on large screens.
+Bounded intentionally uses Light (300) for body copy and table values because of its dense letterforms; this is an explicit user-approved exception to the general small-text weight recommendation. Regular (400) is used for labels, controls, metrics, and internal headings. Medium (500) is used for the page title and section titles. Desktop, tablet, and mobile typography breakpoints are 1200px and 760px at the default browser font size; sizes are stored in rem and stop growing on large screens.
 
 The page body and eight images in `model-assets/vehicle/` were adapted from the local `volvodsDOST` project. It uses the current Morph/DOST styles, buttons and tabs; the existing header and footer remain in place. Content is capped at 1440px, while the hero background spans the viewport.
 

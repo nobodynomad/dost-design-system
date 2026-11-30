@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script type="application/json" id="site-data">__DOST_SITE_DATA__</script>
+</head>
+<body>
+  <script>
+    (() => {
+      const site = JSON.parse(document.getElementById('site-data').textContent);
+      const defaultPage = 'dost-home.html';
+      const route = () => new URLSearchParams(location.hash.slice(1));
+      function pageFromRoute() {
+        const requested = route().get('page');
+        return Object.hasOwn(site.pages, requested) ? requested : defaultPage;
+      }
+
+      const currentPage = pageFromRoute();
+      const currentLanguage = route().get('lang');
+      const html = site.pages[currentPage].replace(/@@DOST_ASSET_(\d+)@@/g, (_, index) => site.assets[index]);
+      const page = new DOMParser().parseFromString(html, 'text/html');
+      for (const { name, value } of page.documentElement.attributes) document.documentElement.setAttribute(name, value);
+      for (const { name, value } of page.body.attributes) document.body.setAttribute(name, value);
+      const scripts = page.body.querySelectorAll('script:not([type])');
+      document.head.append(...page.head.querySelectorAll(':scope > :not(meta[charset])'));
+      document.body.prepend(...page.body.childNodes);
+
+      // Scripts parsed by DOMParser are inert. Reinsert them in source order.
+      for (const source of scripts) {
+        const script = document.createElement('script');
+        script.text = source.text;
+        source.replaceWith(script);
+      }
+
+      function scrollToSection() {
+        const target = document.getElementById(route().get('section') || 'top');
+        if (!target) return;
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        target.focus({ preventScroll: true });
+      }
+
+      history.scrollRestoration = 'manual';
+      addEventListener('load', () => { document.fonts.ready.then(scrollToSection); }, { once: true });
+      addEventListener('hashchange', () => {
+        // A fresh document runs each page's own styles and controls once.
+        if (pageFromRoute() !== currentPage || route().get('lang') !== currentLanguage) location.reload();
+        else scrollToSection();
+      });
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const href = event.target.closest('a[href]')?.getAttribute('href');
+        if (!href?.startsWith('#') || href.startsWith('#page=')) return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        event.preventDefault();
+        if (target.id === 'models-catalog') {
+          target.scrollIntoView({ block: 'nearest' });
+          return;
+        }
+        const nextSection = new URLSearchParams({ page: currentPage });
+        if (target !== document.body) nextSection.set('section', target.id);
+        if (currentLanguage) nextSection.set('lang', currentLanguage);
+        const nextHash = '#' + nextSection;
+        if (location.hash === nextHash) scrollToSection();
+        else location.hash = nextHash;
+      }, true);
+    })();
+  </script>
+</body>
+</html>

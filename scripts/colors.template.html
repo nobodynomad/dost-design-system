@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru" data-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Morph × Ant Design — палитра и примерка DOST</title>
+  <meta name="description" content="Цветовые токены интерфейса DOST, их оттенки и применение в компонентах. Примерка акцента {{SEED}}, нейтральной шкалы и четырёх статусов.">
+  <style id="palette-theme">{{THEME}}</style>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; scroll-padding-block-start: 24px; }
+    body { margin: 0; color: var(--clr-foreground-neutral-1); background: var(--clr-background-neutral-1-rest); font: var(--type-body-font); }
+    h1, h2, h3, p, dl, dd, fieldset { margin: 0; }
+    h1 { font: var(--type-display-font); letter-spacing: var(--type-display-tracking); }
+    h1 span { display: inline-block; }
+    h2 { font: var(--type-title-font); letter-spacing: var(--type-title-tracking); }
+    h3 { font: var(--type-heading-font); letter-spacing: var(--type-heading-tracking); }
+    a { color: var(--clr-foreground-link-1-rest); text-underline-offset: .23em; }
+    button, select, input { font: inherit; }
+    button, select, summary, input[type="color"], input[type="checkbox"] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--clr-focus-outline-color); outline-offset: 3px; }
+    code { font: .875rem/1.45 ui-monospace, Menlo, Consolas, monospace; user-select: all; }
+    .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(18px,4.5vw,64px); }
+    .mast, footer { border-block-end: 1px solid var(--clr-border-neutral-2); }
+    .mast-inner, nav, .section-head, .brand, .footer-inner { display: flex; align-items: center; gap: 12px 20px; }
+    .mast-inner { min-height: 72px; padding-block: 10px; justify-content: space-between; }
+    .brand { gap: 16px; color: var(--clr-foreground-neutral-1); text-decoration: none; font: var(--type-label-font); }
+    .brand i { width: 112px; height: 16px; background: currentColor; mask: url({{LOGO}}) no-repeat left center / contain; }
+    nav { flex-wrap: wrap; font: var(--type-label-font); }
+    nav a { color: var(--clr-foreground-neutral-1); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 28px 5%; padding-block: clamp(40px,5vw,72px); }
+    .intro p, .note, .group p { color: var(--clr-foreground-neutral-2); max-width: 65ch; margin-top: 12px; }
+    .overview { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px; }
+    .overview a { color: var(--clr-foreground-neutral-1); text-decoration: none; font: var(--type-caption-font); overflow-wrap: anywhere; }
+    .overview a:hover { text-decoration: underline; }
+    .overview i { display: block; height: 32px; background: var(--paint); margin-bottom: 6px; }
+    main > section + section { margin-top: clamp(54px,6vw,88px); }
+    .section-head, .footer-inner { justify-content: space-between; flex-wrap: wrap; }
+    .toggle, .quiet { font: var(--type-label-font); }
+    .panel label[for], .panel legend, select { font: var(--type-field-label-font); }
+    .toggle { display: inline-flex; gap: 9px; align-items: center; cursor: pointer; }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--clr-background-accent-1-rest); }
+    .workbench { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: start; gap: clamp(24px,4vw,64px); margin-top: 24px; }
+    .sample, .panel, .panel fieldset { min-width: 0; }
+    .panel { display: grid; gap: 20px; }
+    .panel fieldset { border: 0; padding: 0; }
+    .panel label[for] { display: block; margin-bottom: 6px; }
+    .panel .quiet { justify-self: start; }
+    select, .quiet { padding: 8px 12px; border: 1px solid var(--clr-border-neutral-1); border-radius: 4px; color: var(--clr-foreground-neutral-1); background: var(--clr-background-neutral-1-rest); max-width: 100%; }
+    select:hover, .quiet:hover { background: var(--clr-background-neutral-2-hover); }
+    .sample-stage { background: var(--clr-background-neutral-1-rest); }
+    .specimen { color: var(--clr-foreground-neutral-1); background: var(--clr-background-neutral-2-rest); padding: clamp(18px,2.4vw,36px); border-top: 1px solid var(--clr-border-neutral-2); }
+    .spec-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(100px,38%); gap: 12px; align-items: center; }
+    .spec-head img { width: 100%; height: auto; }
+    .spec-head h3 { text-wrap: balance; }
+    .specimen dl { margin-top: 15px; font: var(--type-body-small-font); }
+    .specimen dl div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--clr-border-neutral-2); }
+    .specimen dt { color: var(--clr-foreground-neutral-2); }
+    .specimen dd { text-align: end; }
+    .specimen details { margin-top: 20px; }
+    .specimen summary { display: list-item; width: fit-content; padding: 10px 16px; border-radius: 4px; font: var(--type-label-font); color: var(--clr-foreground-on-emphasis); background: var(--clr-background-accent-1-rest); }
+    .specimen summary:hover, .specimen[data-hover] summary { color: var(--hover-ink,var(--clr-foreground-on-emphasis)); background: var(--clr-background-accent-1-hover); }
+    .reading { display: block; margin-top: 9px; color: var(--clr-foreground-neutral-2); font: var(--type-caption-font); font-variant-numeric: tabular-nums; }
+    #preview-message:not(:empty) { margin-top: 12px; }
+    .quick { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 12px; margin-top: 12px; }
+    .group { margin-top: 28px; }
+    .group p { margin-top: 6px; font: var(--type-body-small-font); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit,minmax(104px,1fr)); gap: 12px; margin-top: 14px; }
+    .swatch { display: flex; flex-direction: column; gap: 4px; min-width: 0; cursor: pointer; font: var(--type-caption-font); font-weight: var(--type-body-weight); }
+    .swatch, .panel label[for], .token-tools label { color: var(--clr-foreground-neutral-2); }
+    .swatch input { width: 100%; min-width: 0; height: 54px; padding: 0; background: none; border: 1px solid var(--clr-border-neutral-1); border-radius: 3px; }
+    .swatch input::-webkit-color-swatch-wrapper { padding: 0; }
+    .swatch input::-webkit-color-swatch { border: none; }
+    .swatch input::-moz-color-swatch { border: none; }
+    .quick .swatch input { height: 32px; }
+    .status-row { display: grid; grid-template-columns: minmax(235px,.9fr) minmax(0,1.4fr); align-items: start; gap: 16px 4%; padding-block: 24px; border-bottom: 1px solid var(--clr-border-neutral-2); }
+    .status-row .swatches { margin: 0; grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .scale-details { grid-column: 1 / -1; }
+    .scale-details summary { width: fit-content; padding-block: 6px; font: var(--type-label-font); }
+    .ramp-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(78px,1fr)); gap: 14px 4px; padding: 0; margin: 14px 0 0; list-style: none; }
+    .ramp-strip i, .shade-edit { display: block; width: 100%; height: 44px; background: var(--ink); border: 1px solid rgb(17 17 17 / 10%); border-radius: 0; }
+    .shade-edit:hover { outline: 1px solid var(--clr-foreground-neutral-1); outline-offset: 1px; }
+    .shade-editor { width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: clamp(16px, 4vw, 28px); color: var(--clr-foreground-neutral-1); background: var(--clr-background-neutral-1-rest); border: 1px solid var(--clr-border-neutral-2); border-radius: 4px; }
+    .shade-editor::backdrop { background: var(--clr-background-backdrop); }
+    .shade-editor h2 { font: var(--type-heading-font); }
+    .shade-editor label { display: block; margin-block: 20px 6px; font: var(--type-field-label-font); }
+    .hex-inputs, .shade-actions { display: flex; gap: 8px; align-items: center; }
+    .hex-inputs input { height: 44px; min-width: 0; padding: 4px; border: 1px solid var(--clr-border-neutral-1); border-radius: 4px; color: inherit; background: var(--clr-background-neutral-1-rest); }
+    #shade-color { width: 48px; flex: none; }
+    #shade-hex { flex: 1; padding-inline: 10px; font: var(--type-control-font); }
+    .shade-actions { margin-top: 20px; flex-wrap: wrap; }
+    .shade-actions [type="submit"] { background: var(--clr-background-accent-1-rest); color: var(--clr-foreground-on-emphasis); border-color: transparent; }
+    #shade-reset { margin-top: 10px; padding: 4px 0; border: 0; background: none; color: var(--clr-foreground-link-1-rest); text-decoration: underline; text-underline-offset: .2em; font: var(--type-caption-font); }
+    .ramp-strip code, .ramp-strip small { display: block; margin-top: 4px; }
+    .ramp-strip li:target { outline: 2px solid var(--clr-focus-outline-color); outline-offset: 2px; scroll-margin-block: 24px; }
+    .ramp-strip a { display: block; width: fit-content; }
+    .ramp-strip small { color: var(--clr-foreground-neutral-2); font: var(--type-caption-font); overflow-wrap: anywhere; }
+    .message { display: flex; align-items: start; gap: 12px; padding: 16px; background: var(--message-bg); color: var(--message-text); border: 1px solid var(--message-border); border-radius: 4px; }
+    .message svg { flex: none; fill: var(--message-icon); }
+    .message h3 { font: var(--type-control-font); font-weight: var(--type-label-weight); }
+    .message p { margin-top: 3px; font: var(--type-body-small-font); }
+    .token-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin-block: 24px; }
+    .token-tools label { display: grid; gap: 6px; width: min(100%, 27rem); font: var(--type-field-label-font); }
+    .token-tools input { width: 100%; padding: 10px 12px; color: var(--clr-foreground-neutral-1); background: var(--clr-background-neutral-1-rest); border: 1px solid var(--clr-border-neutral-1); border-radius: 4px; }
+    .token-tools input::placeholder { color: var(--clr-foreground-neutral-3); opacity: 1; }
+    .token-tools output { align-self: end; padding-block: 9px; color: var(--clr-foreground-neutral-2); font: var(--type-caption-font); }
+    .token-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; font: var(--type-body-small-font); }
+    .token-table :is(th, td) { padding: 14px 20px 14px 0; text-align: start; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--clr-border-neutral-2); }
+    .token-table th { font: inherit; }
+    .token-table thead th { color: var(--clr-foreground-neutral-2); font: var(--type-label-font); }
+    .token-table thead th:first-child { width: 42%; }
+    .token-table thead th:nth-child(2) { width: 36%; }
+    .token-table .token-group { background: var(--clr-background-neutral-2-rest); padding: 10px 14px; border: 0; font: var(--type-control-font); font-weight: var(--type-label-weight); }
+    .token-id small, .token-paint a, .token-paint summary { display: block; margin-top: 4px; font: var(--type-caption-font); }
+    .token-id small { color: var(--clr-foreground-neutral-2); }
+    .token-id small code { font-size: 1em; }
+    .token-paint { display: flex; align-items: flex-start; gap: 12px; }
+    .token-paint a, .token-paint summary { width: fit-content; }
+    .token-paint > div { min-width: 0; }
+    .token-paint .token-picker { display: block; max-width: 100%; margin-top: 4px; padding: 4px 6px; font: var(--type-caption-font); font-weight: var(--type-control-weight); }
+    .token-save-status { display: block; margin-block-start: 6px; font: var(--type-caption-font); }
+    .token-paint summary { display: list-item; }
+    .color-chip, .shadow-chip { flex: none; position: relative; width: 30px; height: 30px; border: 1px solid var(--clr-border-neutral-2); }
+    .color-chip { background: repeating-conic-gradient(var(--clr-background-neutral-3-rest) 0 25%, var(--clr-background-neutral-1-rest) 0 50%) 0 0 / 10px 10px; }
+    .color-chip::after { content: ""; position: absolute; inset: 0; background: var(--paint); }
+    .shadow-chip { background: var(--clr-background-neutral-1-rest); }
+    footer { margin-top: clamp(48px,6vw,90px); border: 0; border-top: 1px solid var(--clr-border-neutral-2); }
+    .footer-inner { padding-block: 24px; font: var(--type-label-font); }
+    [hidden] { display: none !important; }
+    @media (max-width: 920px) {
+      .quick { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .intro { grid-template-columns: 1fr; }
+      .mast-inner { flex-wrap: wrap; }
+      .spec-head { grid-template-columns: 1fr; }
+      .spec-head img { max-width: 180px; }
+    }
+    @media (max-width: 700px) {
+      .workbench, .status-row { grid-template-columns: 1fr; }
+      .spec-head { grid-template-columns: minmax(0,1fr) minmax(92px,35%); }
+      .mast nav { order: 3; width: 100%; padding-bottom: 4px; }
+      .brand { gap: 8px; }
+      .brand i { width: 85px; }
+      .brand span { display: none; }
+      .intro { padding-block: 32px; }
+      .overview { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+      .overview i { height: 22px; }
+      .status-row .swatches { gap: 8px; }
+      .token-table, .token-table tbody { display: block; }
+      .token-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .token-table tr { display: grid; }
+      .token-table [data-catalog-token] { grid-template-columns: minmax(0,1fr) minmax(7.75rem,30%); gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--clr-border-neutral-2); }
+      .token-table :is(th, td) { border: 0; padding: 0; }
+      .token-table td:last-child { grid-column: 2; grid-row: 1 / 3; }
+      .token-paint .token-picker { min-height: 40px; }
+    }
+    @media (max-width: 480px) {
+      .token-table [data-catalog-token] { grid-template-columns: minmax(0,1fr); gap: 6px; }
+      .token-table td:last-child { grid-column: auto; grid-row: auto; }
+      .token-paint { align-items: center; gap: 8px; }
+      .token-paint > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+      .token-paint a { margin-top: 0; }
+      .color-chip, .shadow-chip { width: 22px; height: 22px; }
+    }
+    @media (max-width: 380px) {
+      .status-row .swatches { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .spec-head { grid-template-columns: 1fr; }
+      .spec-head img { max-width: 145px; }
+    }
+  </style>
+  <noscript><style>.interactive, .reading { display: none; } .workbench { grid-template-columns: 1fr; }</style></noscript>
+</head>
+<body id="top">
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="design-system.html" aria-label="Дизайн-система DOST"><i aria-hidden="true"></i><span>Дизайн-система</span></a>
+    <nav aria-label="На странице"><a href="#try">Примерка</a><a href="#scales">Шкалы</a><a href="#statuses">Статусы</a><a href="#tokens">Токены</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Палитра <span>Morph × Ant Design</span></h1><p>Базовый акцент DOST — <code data-base="accent">{{SEED}}</code>. Для фона, границ и текста есть нейтральные оттенки, для сообщений — четыре шкалы Ant Design.</p></div>
+      <div class="overview" data-live aria-label="Цветовые шкалы">
+        <a href="#neutral"><i style="--paint:var(--clr-foreground-neutral-2)"></i>База</a>
+        <a href="#accent"><i style="--paint:var(--clr-background-accent-1-rest)"></i>Акцент</a>
+        <a href="#state-danger"><i style="--paint:var(--clr-background-danger-1-rest)"></i>Ошибка</a>
+        <a href="#state-success"><i style="--paint:var(--clr-background-success-1-rest)"></i>Успех</a>
+        <a href="#state-attention"><i style="--paint:var(--clr-background-attention-1-rest)"></i>Внимание</a>
+        <a href="#state-info"><i style="--paint:var(--clr-background-info-1-rest)"></i>Инфо</a>
+      </div>
+    </div>
+    <section id="try" aria-labelledby="try-title">
+      <div class="section-head"><h2 id="try-title">Примерка</h2><label class="toggle interactive"><input id="show-hover" type="checkbox">Показать наведение на кнопку</label></div>
+      <div class="workbench">
+        <div class="sample">
+          <div class="sample-stage" data-live>
+            <article class="specimen" id="specimen" aria-label="Карточка фургона">
+              <div class="spec-head"><h3>Однорядный фургон</h3><img src="{{VAN}}" width="180" alt=""></div>
+              <dl><div><dt>Грузоподъёмность</dt><dd>до 1 110 кг</dd></div><div><dt>Объём грузового отсека</dt><dd>13,5 м³</dd></div></dl>
+              <details><summary>Ещё параметры</summary><dl><div><dt>Мест в кабине</dt><dd>3</dd></div><div><dt>Снаряжённая масса</dt><dd>2 390 кг</dd></div></dl></details>
+            </article>
+            <div id="preview-message" aria-live="polite"></div>
+          </div>
+          <span class="reading" id="card-reading"></span>
+        </div>
+        <div class="panel interactive">
+          <fieldset><legend>Цвета карточки</legend><div class="quick">{{QUICK}}</div></fieldset>
+          <div><label for="state-select">Сообщение в примерке</label><select id="state-select"><option value="">Без сообщения</option>{{STATEOPTIONS}}</select></div>
+          <button id="reset" class="quiet" type="button">Сбросить примерку</button>
+        </div>
+      </div>
+      <p id="notice" class="sr" role="status"></p>
+      <noscript><p class="note">Для изменения оттенков в примерке включите JavaScript.</p></noscript>
+    </section>
+
+    <section id="scales" aria-labelledby="scales-title">
+      <h2 id="scales-title">Шкалы цветов</h2>
+      <p class="note">В нейтральной шкале 14 ступеней от 0 до 13, в цветных — по 10 от 0 до 9. <span id="shade-edit-note" hidden>Нажмите на цветной образец, чтобы изменить HEX ступени во всём проекте.</span> <span class="interactive">Нажмите на HEX, чтобы увидеть токены этого цвета.</span></p>
+      <div class="group" id="neutral"><h3>Нейтральные</h3><p>Шкала от белого до графитового для поверхностей, границ и текста.</p>{{NEUTRALS}}</div>
+      <div class="group" id="accent"><h3>Акцент</h3><p>Ступень 5 — базовый акцент. Меньшие номера дают более светлый оттенок, большие — более тёмный.</p>{{ACCENTS}}</div>
+    </section>
+    <section id="statuses" aria-labelledby="statuses-title">
+      <h2 id="statuses-title">Цвета статусов</h2><p class="note">У каждого сообщения есть фон, обводка, текст и иконка. <span class="interactive">Нажмите на образец, чтобы примерить другой цвет.</span> <a href="https://ant.design/docs/spec/colors/#base-color-palettes">Базовые палитры Ant Design</a>.</p>
+      {{MESSAGES}}
+    </section>
+    <section id="tokens" aria-labelledby="tokens-title">
+      <h2 id="tokens-title">Токены палитры</h2>
+      <p class="note">Ищите по элементу интерфейса, имени токена или HEX. Пометка «В резерве» обозначает роли для будущих компонентов.</p>
+      <p class="note" id="editor-note">Выбор ступени с сохранением доступен на локальном сервере проекта.</p>
+      <div class="token-tools interactive" role="search" aria-label="Поиск по токенам палитры">
+        <label for="token-search">Найти токен<input type="search" id="token-search" placeholder="Плейсхолдер или {{PLACEHOLDER}}" aria-controls="token-table"></label>
+        <button type="button" class="quiet" id="clear-token-search" hidden>Сбросить поиск</button>
+        <output id="token-count" for="token-search" aria-live="polite"></output>
+      </div>
+      <table class="token-table" id="token-table" aria-labelledby="tokens-title">
+        <thead><tr><th scope="col">Назначение</th><th scope="col">Токен</th><th scope="col">Цвет и ступень</th></tr></thead>
+        {{CATALOG}}
+      </table>
+    </section>
+  </main>
+  <dialog class="shade-editor" id="shade-editor" aria-labelledby="shade-title">
+    <form novalidate>
+      <h2 id="shade-title">Цвет ступени</h2>
+      <label for="shade-hex">HEX</label>
+      <div class="hex-inputs">
+        <input type="color" id="shade-color" aria-label="Подобрать цвет">
+        <input id="shade-hex" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shade-status">
+      </div>
+      <button type="button" id="shade-reset" hidden>Вернуть исходный цвет</button>
+      <div class="shade-actions">
+        <button type="submit" class="quiet">Сохранить</button>
+        <button type="button" class="quiet" id="shade-close">Закрыть</button>
+      </div>
+      <small class="token-save-status" id="shade-status" role="status"></small>
+    </form>
+  </dialog>
+  <footer><div class="wrap footer-inner"><a href="design-system.html#colors" id="guide-link" hidden>Дизайн-система DOST</a><a href="#top">Наверх ↑</a></div></footer>
+  <script type="application/json" id="palette-data">{{PALETTEDATA}}</script>
+  <script type="text/plain" id="licenses">{{LICENSE}}
+{{ICONLICENSE}}</script>
+  <script>
+    const root = document.documentElement;
+    const inputs = [...document.querySelectorAll('[data-paint]')];
+    const live = document.querySelectorAll('[data-live]');
+    const card = document.querySelector('#specimen');
+    const state = document.querySelector('#state-select');
+    const hover = document.querySelector('#show-hover');
+    const notice = document.querySelector('#notice');
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (location.protocol !== 'file:') document.querySelector('#guide-link').hidden = false;
+
+    const tokenTable = document.querySelector('#token-table');
+    const tokenSearch = document.querySelector('#token-search');
+    const clearSearch = document.querySelector('#clear-token-search');
+    const tokenCount = tokenTable.querySelectorAll('[data-catalog-token]').length;
+    const shadeLinks = [...document.querySelectorAll('[data-lookup-color]')];
+    const normalize = text => text.trim().toLowerCase().replaceAll('ё', 'е');
+    const rowText = new Map([...tokenTable.querySelectorAll('[data-catalog-token]')].map(row => [row, row.textContent]));
+    function filterTokens() {
+      const words = normalize(tokenSearch.value).split(/\s+/);
+      let visible = 0;
+      for (const group of tokenTable.tBodies) {
+        let matches = 0;
+        const title = group.rows[0].textContent;
+        for (const row of group.querySelectorAll('[data-catalog-token]')) {
+          const text = normalize(title + ' ' + rowText.get(row));
+          row.hidden = !words.every(word => text.includes(word));
+          if (!row.hidden) matches++;
+        }
+        group.hidden = matches === 0;
+        visible += matches;
+      }
+      tokenTable.hidden = visible === 0;
+      clearSearch.hidden = tokenSearch.value === '';
+      let result = 'Показано ' + visible + ' из ' + tokenCount;
+      if (!visible) result = shadeLinks.some(link => link.dataset.lookupColor === '#' + tokenSearch.value.trim().replace(/^#/, '').toUpperCase()) ?
+        'Оттенок входит в шкалу. Роль в интерфейсе ему пока не назначена.' :
+        'Совпадений нет. Попробуйте другое название или HEX.';
+      document.querySelector('#token-count').textContent = result;
+    }
+    tokenSearch.addEventListener('input', filterTokens);
+    clearSearch.addEventListener('click', () => {
+      tokenSearch.value = '';
+      filterTokens();
+      tokenSearch.focus();
+    });
+    for (const link of shadeLinks) {
+      link.addEventListener('click', () => {
+        tokenSearch.value = link.dataset.lookupColor;
+        filterTokens();
+      });
+    }
+    filterTokens();
+
+    function luminance(background, foreground) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, 1, 1);
+      if (foreground) {
+        ctx.fillStyle = foreground;
+        ctx.fillRect(0, 0, 1, 1);
+      }
+      const [r,g,b] = [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(v => v / 255)
+        .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      return .2126 * r + .7152 * g + .0722 * b;
+    }
+    function contrast(fg, bg) {
+      const a = luminance(bg, fg) + .05, b = luminance(bg) + .05;
+      return Math.max(a,b) / Math.min(a,b);
+    }
+    const ratio = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2, maximumFractionDigits:2}) + ':1';
+    function reading(el, output) {
+      const c = getComputedStyle(el), button = getComputedStyle(el.querySelector('summary'));
+      const text = contrast(c.color, c.backgroundColor);
+      const caption = contrast(getComputedStyle(el.querySelector('dt')).color, c.backgroundColor);
+      const action = contrast(button.color, button.backgroundColor);
+      output.textContent = 'Контраст WCAG · текст ' + ratio(text) + ' · подпись ' + ratio(caption) + ' · кнопка ' + ratio(action)
+        + (Math.min(text, caption, action) < 4.5 ? ' · ниже 4,5:1' : '');
+    }
+    function readings() {
+      reading(card, document.querySelector('#card-reading'));
+      for (const row of document.querySelectorAll('.status-row')) {
+        const message = getComputedStyle(row.querySelector('.message'));
+        const text = contrast(message.color, message.backgroundColor);
+        const icon = contrast(getComputedStyle(row.querySelector('svg')).fill, message.backgroundColor);
+        row.querySelector('.reading').textContent = 'Контраст · текст ' + ratio(text) + ' · иконка ' + ratio(icon)
+          + (text < 4.5 ? ' · текст ниже 4,5:1' : '') + (icon < 3 ? ' · иконка ниже 3:1' : '');
+      }
+    }
+    function updateColors() {
+      const base = getComputedStyle(root);
+      for (const input of inputs) {
+        const role = input.dataset.paint;
+        for (const area of live) {
+          if (input.value.toUpperCase() === input.defaultValue.toUpperCase()) area.style.removeProperty(role);
+          else area.style.setProperty(role, input.value);
+        }
+        input.parentElement.querySelector('code').textContent = input.value.toUpperCase();
+      }
+      const inks = [base.getPropertyValue('--clr-background-neutral-1-rest'), base.getPropertyValue('--clr-foreground-neutral-1')];
+      const sample = getComputedStyle(card);
+      for (const [role, ink] of [['--clr-background-accent-1-rest','--clr-foreground-on-emphasis'],['--clr-background-accent-1-hover','--hover-ink']]) {
+        if (sample.getPropertyValue(role).trim() === base.getPropertyValue(role).trim()) {
+          card.style.removeProperty(ink);
+          continue;
+        }
+        const fill = sample.getPropertyValue(role).trim();
+        card.style.setProperty(ink, contrast(inks[0], fill) >= contrast(inks[1], fill) ? inks[0] : inks[1]);
+      }
+      readings();
+    }
+    for (const input of inputs) {
+      input.disabled = false;
+      input.addEventListener('input', updateColors);
+      input.addEventListener('change', updateColors);
+    }
+    state.addEventListener('change', () => {
+      const preview = document.querySelector('#preview-message');
+      const message = state.value && document.querySelector('[data-state="' + state.value + '"] .message');
+      preview.replaceChildren(...(message ? [message.cloneNode(true)] : []));
+    });
+    hover.addEventListener('change', () => {
+      card.toggleAttribute('data-hover', hover.checked);
+      readings();
+    });
+    for (const button of document.querySelectorAll('.specimen summary')) {
+      button.addEventListener('pointerenter', readings);
+      button.addEventListener('pointerleave', readings);
+    }
+    document.querySelector('#reset').addEventListener('click', () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      updateColors();
+      notice.textContent = 'В примерке снова показаны цвета проекта.';
+    });
+    updateColors();
+    {{EDITOR}}
+  </script>
+</body>
+</html>

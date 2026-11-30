@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru" data-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шасси и спецтехника DOST</title>
+  <link rel="stylesheet" href="www/themes/morph/assets/styles/main.css?v=9">
+  <link rel="stylesheet" href="dost-model.css?v=54">
+  <link rel="stylesheet" href="dost-special.css">
+  <script src="www/themes/morph/assets/scripts/main.js" defer></script>
+  <script src="model-assets/localization/uz.js" defer></script>
+  <script src="dost-navigation.js?v=3" defer></script>
+  <script src="dost-special.js?v=2" defer></script>
+  <script src="palette-sync.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="page-wrap site-header__inner">
+      <a class="site-logo" href="dost-home.html" aria-label="DOST — главная">
+        <img src="www/themes/morph/src/images/brand/dost-logo-dark.svg" alt="" width="144" height="17">
+      </a>
+      <details class="site-menu" open>
+        <summary class="site-menu__toggle" aria-label="Основное меню"><svg class="icon icon--lg menu-icon--open" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-navigation-regular"></use></svg><svg class="icon icon--lg menu-icon--close" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-dismiss-regular"></use></svg></summary>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="dost-about.html">О нас</a>
+          <details class="models-menu" name="site-navigation">
+            <summary>Модельный ряд <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-down-regular"></use></svg></summary>
+            <div class="models-menu__panel">
+              <div class="page-wrap models-menu__inner">
+                <div class="models-menu__categories">
+                  <a href="#models-catalog">Коммерческий транспорт</a>
+                  <a href="#top" aria-current="page">Шасси и спецтехника</a>
+                </div>
+                <div class="models-menu__catalog" id="models-catalog">
+                  <p>Коммерческий транспорт</p>
+                  <div class="models-menu__vehicles">
+                    <a href="dost-flatbed.html"><img src="model-assets/navigation/flatbed.webp" alt="" width="1800" height="1400" loading="lazy">Бортовой автомобиль</a>
+                    <a href="dost-model.html"><img src="model-assets/dost-single.webp" alt="" width="1800" height="1400" loading="lazy">Цельнометаллический фургон</a>
+                    <a href="dost-bus.html"><img src="model-assets/navigation/bus.webp" alt="" width="1800" height="1400" loading="lazy">Пассажирский автобус</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <a href="dost-news.html">Новости</a>
+          <a href="dost-service.html">Сервис и гарантия</a>
+          <a href="dost-dealers.html">Дилеры</a>
+          <a href="dost-contacts.html">Контакты</a>
+        </nav>
+      </details>
+      <div class="site-tools">
+        <a class="site-tools__phone" href="tel:+998909157009" aria-label="Позвонить +998 90 915 70 09">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg><span>+998 90 915 70 09</span>
+        </a>
+        <details class="site-language" name="site-navigation">
+          <summary aria-label="Язык сайта, русский">RU <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-down-regular"></use></svg></summary>
+          <div class="site-language__options">
+            <span aria-current="true">Русский</span>
+            <a href="?lang=uz" hreflang="uz" lang="uz">O‘zbekcha</a>
+          </div>
+        </details>
+        <button class="site-tools__search" type="button" popovertarget="site-search" aria-label="Поиск по сайту"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-search-regular"></use></svg></button>
+      </div>
+    </div>
+    <div class="header-search" id="site-search" popover>
+      <div class="page-wrap header-search__inner">
+        <form action="https://dostauto.uz/search/" method="get" role="search">
+          <input type="hidden" name="lang" value="ru">
+          <input type="search" id="site-query" name="query" aria-label="Поиск по сайту" placeholder="Поиск по сайту…" required autofocus>
+          <button type="submit" aria-label="Найти"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-search-regular"></use></svg></button>
+        </form>
+        <button type="button" popovertarget="site-search" popovertargetaction="hide" aria-label="Закрыть поиск"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-dismiss-regular"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="hero-shell">
+    <section class="hero special-hero" aria-labelledby="special-title">
+      <!-- shortcut: generated illustrations; replace with approved DOST special-vehicle photos when available. -->
+      <img class="hero__image" src="model-assets/special/hero.png" alt="" width="1672" height="941" fetchpriority="high">
+      <div class="page-wrap hero__content special-hero__content">
+        <h1 id="special-title">Шасси и спецтехника DOST</h1>
+        <p class="special-hero__description">Готовые решения для бизнеса, логистики, медицины и специальных задач</p>
+        <ul class="special-hero__points" aria-label="Преимущества">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-shield-checkmark-regular"></use></svg>Заводская сборка</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-box-regular"></use></svg>Надёжные надстройки</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-checkmark-circle-regular"></use></svg>Адаптация под задачу</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <main>
+    <section class="section" id="vehicles" aria-labelledby="vehicles-heading">
+      <div class="page-wrap">
+        <h2 id="vehicles-heading">Виды спецтехники</h2>
+        <div class="special-cards">
+          <article class="special-card">
+            <div class="special-card__media"><img src="model-assets/special/box-transparent.png" alt="Иллюстрация: промтоварный фургон" width="1672" height="941" loading="lazy"></div>
+            <div class="special-card__body">
+              <p class="tag special-card__status">Под заказ</p>
+              <h3>Промтоварный фургон DOST <span>CV-120</span></h3>
+              <p>Универсальное решение для перевозки различных грузов</p>
+              <a class="special-card__link" href="#feedback" data-interest="Промтоварный фургон DOST CV-120" aria-label="Подробнее: Промтоварный фургон DOST CV-120">Подробнее <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-arrow-right-regular"></use></svg></a>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-card__media"><img src="model-assets/special/box-transparent.png" alt="Иллюстрация: изотермический фургон" width="1672" height="941" loading="lazy"></div>
+            <div class="special-card__body">
+              <p class="tag special-card__status">Под заказ</p>
+              <h3>Изотерми&shy;ческий фургон DOST <span>CV-140</span></h3>
+              <p>Перевозка грузов с поддержанием стабильной температуры</p>
+              <a class="special-card__link" href="#feedback" data-interest="Изотермический фургон DOST CV-140" aria-label="Подробнее: Изотермический фургон DOST CV-140">Подробнее <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-arrow-right-regular"></use></svg></a>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-card__media"><img src="model-assets/special/fridge-transparent.png" alt="Иллюстрация: рефрижераторный фургон" width="1672" height="941" loading="lazy"></div>
+            <div class="special-card__body">
+              <p class="tag special-card__status">Под заказ</p>
+              <h3>Рефрижера&shy;тор&shy;ный фургон DOST <span>CV-150</span></h3>
+              <p>Транспортировка скоропортящихся грузов в заданном температурном режиме</p>
+              <a class="special-card__link" href="#feedback" data-interest="Рефрижераторный фургон DOST CV-150" aria-label="Подробнее: Рефрижераторный фургон DOST CV-150">Подробнее <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-arrow-right-regular"></use></svg></a>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-card__media"><img src="model-assets/special/ambulance-transparent.png" alt="Иллюстрация: асмп" width="1672" height="941" loading="lazy"></div>
+            <div class="special-card__body">
+              <p class="tag special-card__status">Под заказ</p>
+              <h3>АСМП DOST <span>SV-110-S</span></h3>
+              <p>Автомобиль скорой медицинской помощи для оперативной работы</p>
+              <a class="special-card__link" href="#feedback" data-interest="АСМП DOST SV-110-S" aria-label="Подробнее: АСМП DOST SV-110-S">Подробнее <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-arrow-right-regular"></use></svg></a>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-card__media"><img src="model-assets/special/chassis-transparent.png" alt="Иллюстрация: шасси" width="1672" height="941" loading="lazy"></div>
+            <div class="special-card__body">
+              <p class="tag special-card__status">Под заказ</p>
+              <h3>Шасси DOST <span>CV-100</span></h3>
+              <p>Платформа для надстроек по индивидуальному заказу</p>
+              <a class="special-card__link" href="#feedback" data-interest="Шасси DOST CV-100" aria-label="Подробнее: Шасси DOST CV-100">Подробнее <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-arrow-right-regular"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="advantages" aria-labelledby="advantages-heading">
+      <div class="page-wrap">
+        <h2 id="advantages-heading">Почему выбирают спецтехнику DOST</h2>
+        <ul class="special-benefits" tabindex="0" aria-labelledby="advantages-heading">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-checkmark-circle-regular"></use></svg><span>Заводская сборка и контроль качества</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-shield-checkmark-regular"></use></svg><span>Надёжность и долговечность в эксплуатации</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-box-regular"></use></svg><span>Адаптация под отраслевые требования</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg><span>Сервисная поддержка и наличие запчастей</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section special-request-section" id="feedback" aria-labelledby="feedback-heading">
+      <div class="page-wrap">
+        <div class="special-request page-bleed">
+          <div class="special-request__intro">
+            <img src="model-assets/special/hero.png" alt="" width="1672" height="941" loading="lazy">
+            <div class="special-request__intro-content">
+              <h2 id="feedback-heading">Расскажите о вашей задаче</h2>
+              <p>Оставьте заявку, и наш менеджер подберёт оптимальное решение по спецтехнике DOST</p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg>Консультация от эксперта</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-document-arrow-down-regular"></use></svg>Подбор решения под ваш бизнес</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-calendar-regular"></use></svg>Связь в удобное для вас время</li>
+              </ul>
+            </div>
+          </div>
+          <form class="feedback__form" method="dialog">
+            <div class="form-control">
+              <label class="form-control__label" for="special-name">Имя и фамилия</label>
+              <div class="input-text"><input class="input-text__input" id="special-name" name="name" type="text" autocomplete="name" maxlength="201" pattern=".*\S.*" required></div>
+            </div>
+            <div class="form-control">
+              <label class="form-control__label" for="special-company">Название компании / бизнес</label>
+              <div class="input-text"><input class="input-text__input" id="special-company" name="company" type="text" autocomplete="organization" maxlength="150" pattern=".*\S.*" required></div>
+            </div>
+            <div class="form-control">
+              <label class="form-control__label" for="special-interest">Какая спецтехника вас интересует?</label>
+              <div class="select">
+                <select class="select__input" id="special-interest" name="interest" required>
+                  <option value="" selected disabled>Выберите технику</option>
+                  <option value="Промтоварный фургон DOST CV-120">CV-120 Промтоварный</option>
+                  <option value="Изотермический фургон DOST CV-140">CV-140 Изотермический</option>
+                  <option value="Рефрижераторный фургон DOST CV-150">CV-150 Рефрижератор</option>
+                  <option value="АСМП DOST SV-110-S">SV-110-S АСМП</option>
+                  <option value="Шасси DOST CV-100">CV-100 Шасси</option>
+                  <option value="other">Свой вариант</option>
+                </select>
+                <svg class="select__icon icon icon--sm" width="16" height="16" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-down-regular"></use></svg>
+              </div>
+            </div>
+            <div class="form-control" data-custom-interest hidden>
+              <label class="form-control__label" for="special-interest-custom">Укажите свой вариант</label>
+              <div class="input-text"><input class="input-text__input" id="special-interest-custom" name="interest_custom" type="text" maxlength="300" pattern=".*\S.*" required disabled></div>
+            </div>
+            <fieldset class="special-form__contact">
+              <legend class="form-control__label">Контакт для связи</legend>
+              <div class="special-form__methods">
+                <div class="radio"><input class="radio__input" type="radio" id="contact-by-phone" name="contact_method" value="phone" checked><span class="radio__box"></span><label class="radio__label" for="contact-by-phone">Номер телефона</label></div>
+                <div class="radio"><input class="radio__input" type="radio" id="contact-by-email" name="contact_method" value="email"><span class="radio__box"></span><label class="radio__label" for="contact-by-email">Email</label></div>
+              </div>
+              <div class="form-control" data-contact="phone">
+                <label class="form-control__label" for="special-phone">Номер телефона</label>
+                <div class="input-text"><input class="input-text__input" id="special-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+998 90 123 45 67" pattern="\s*\+?(?:[\s\(\).\-]*[0-9]){7,15}[\s\(\).\-]*" required></div>
+              </div>
+              <div class="form-control" data-contact="email" hidden>
+                <label class="form-control__label" for="special-email">Email</label>
+                <div class="input-text"><input class="input-text__input" id="special-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required disabled></div>
+              </div>
+            </fieldset>
+            <button class="btn btn--primary" type="submit">Оставить заявку</button>
+            <div class="checkbox special-form__consent">
+              <input class="checkbox__input" type="checkbox" id="special-consent" name="consent" required>
+              <span class="checkbox__box"><svg class="checkbox__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-checkmark-filled"></use></svg></span>
+              <label class="checkbox__label" for="special-consent">Я даю <a href="dost-consent.html">согласие на обработку персональных данных</a> в соответствии с <a href="dost-privacy.html">политикой конфиденциальности</a></label>
+            </div>
+            <p class="form-control__validation" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer__directory">
+      <div class="page-wrap site-footer__main">
+        <div class="site-footer__company">
+          <a class="site-logo" href="dost-home.html" aria-label="DOST — главная"><img src="www/themes/morph/src/images/brand/dost-logo-dark.svg" alt="" width="144" height="17"></a>
+          <p>Официальный дилер грузовых автомобилей в Узбекистане. Продажа, сервис и запчасти для грузового транспорта</p>
+          <address class="site-footer__contacts">
+            <a href="tel:+998909157009"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg>+998 90 915 70 09</a>
+            <a href="mailto:info@jcv.uz"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-mail-regular"></use></svg>info@jcv.uz</a>
+            <a href="https://dostauto.uz/contacts/?lang=ru"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-location-regular"></use></svg>Ташкент, Яшнабадский район, ул. Махтумкули, 1, бизнес-центр «Kayan»</a>
+          </address>
+          <div class="site-footer__socials">
+            <a href="https://dostauto.uz/" aria-label="Facebook"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-facebook"></use></svg><span>Facebook</span></a>
+            <a href="https://instagram.com/dostuzbekistan" aria-label="Instagram"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-instagram"></use></svg><span>Instagram</span></a>
+            <a href="https://dostauto.uz/" aria-label="YouTube"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-youtube"></use></svg><span>YouTube</span></a>
+          </div>
+        </div>
+        <nav class="site-footer__links" aria-label="Компания и модельный ряд">
+          <a href="dost-about.html">О нас</a>
+          <a href="dost-home.html#models">Модельный ряд</a>
+          <a href="dost-flatbed.html">DOST Бортовой автомобиль</a>
+          <a href="dost-model.html">DOST Цельнометаллический фургон</a>
+          <a href="dost-bus.html">DOST Пассажирский автобус</a>
+          <a href="#top" aria-current="page">Шасси и спецтехника</a>
+        </nav>
+        <nav class="site-footer__links" aria-label="Разделы сайта">
+          <a href="dost-news.html">Новости</a>
+          <a href="https://dostauto.uz/">Акции</a>
+          <a href="dost-home.html#news">Медиа-центр</a>
+          <a href="https://dostauto.uz/contacts/?lang=ru">Корпоративным клиентам</a>
+          <a href="dost-service.html">Сервис и гарантия</a>
+          <a href="dost-dealers.html">Дилеры</a>
+          <a href="dost-contacts.html">Контакты</a>
+        </nav>
+      </div>
+    </div>
+    <div class="page-wrap site-footer__legal">
+      <p>© 2026 DOST. Все права защищены</p>
+      <a href="dost-privacy.html">Политика конфиденциальности</a>
+      <a href="dost-offer.html">Публичная оферта</a>
+    </div>
+  </footer>
+</body>
+</html>

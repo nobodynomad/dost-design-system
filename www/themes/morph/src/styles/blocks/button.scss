@@ -112,7 +112,7 @@ Table of Contents
 .btn--primary {
 	--btn-fg-color: #{get-token("color", "foreground", "on-emphasis")};
 	--btn-bg-color: #{get-token("color", "background", "accent", 1, "rest")};
-	--btn-border-color: var(--btn-bg-color);
+	--btn-border-color: #{get-token("color", "border", "accent", 1)};
 
 	// Hover state
 	&:hover:not(:disabled) {

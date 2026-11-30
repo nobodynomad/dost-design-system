@@ -10,9 +10,12 @@
 /// @since 0.0.1
 ////
 
+@use "sass:list";
 @use "sass:map";
+@use "sass:math";
 @use "sass:color";
-@use "../functions/map-get-nested" as *;
+@use "sass:meta";
+@use "palette-assignments" as palette;
 
 /* ======================================================
 Table of Contents
@@ -25,198 +28,230 @@ Table of Contents
 /* ======================================================
   1.0 BASE COLORS
 ====================================================== */
-$dost-night: #252525;
-$dost-night-deep: #171717;
-$dost-green: #00362d;
-$dost-green-deep: #001b16;
-$dost-white: #ffffff;
-$dost-gray: #c4c4c4;
-$dost-red: #630d0d;
-$dost-red-deep: #4e0000;
+// Change this seed for another project. Neutrals and status colors are independent.
+$accent: #007a66 !default;
 
-// Lighter steps are UI tints derived from the brand colors.
-$green-scale: (
-	0: color.mix($dost-green, $dost-white, 5%),
-	1: color.mix($dost-green, $dost-white, 10%),
-	2: color.mix($dost-green, $dost-white, 25%),
-	3: color.mix($dost-green, $dost-white, 50%),
-	4: color.mix($dost-green, $dost-white, 75%),
-	5: $dost-green,
-	6: $dost-green-deep,
-	7: $dost-green-deep,
-	8: $dost-green-deep,
-	9: $dost-green-deep,
-);
-$red-scale: (
-	0: color.mix($dost-red, $dost-white, 5%),
-	1: color.mix($dost-red, $dost-white, 10%),
-	2: color.mix($dost-red, $dost-white, 25%),
-	3: color.mix($dost-red, $dost-white, 50%),
-	4: color.mix($dost-red, $dost-white, 75%),
-	5: $dost-red,
-	6: $dost-red-deep,
-	7: $dost-red-deep,
-	8: $dost-red-deep,
-	9: $dost-red-deep,
-);
+// Seed proportions mixed with white (0–4) or black (6–9) in OKLab.
+$scale-weights: (6%, 13%, 28%, 48%, 73%, 100%, 82%, 65%, 48%, 30%);
+@function color-scale($seed) {
+	$steps: ();
+	@for $i from 0 to list.length($scale-weights) {
+		$weight: list.nth($scale-weights, $i + 1);
+		$shade: $seed;
+		@if $i != 5 {
+			$end: if($i < 5, white, black);
+			$mixed: color.mix($seed, $end, $weight, $method: oklab);
+			$channels: ();
+			@each $channel in ("red", "green", "blue") {
+				$channels: list.append($channels, math.clamp(0, math.round(color.channel($mixed, $channel, $space: rgb)), 255));
+			}
+			$shade: rgb($channels...);
+		}
+		$steps: map.set($steps, $i, $shade);
+	}
+	@return $steps;
+}
 
-$theme-default-base-colors: (
-	"neutral": (
-		"white": $dost-white,
-		"black": $dost-night-deep,
-		0: $dost-white,
-		1: color.mix($dost-gray, $dost-white, 15%),
-		2: color.mix($dost-gray, $dost-white, 30%),
-		3: color.mix($dost-gray, $dost-white, 45%),
-		4: color.mix($dost-gray, $dost-white, 60%),
-		5: color.mix($dost-gray, $dost-white, 80%),
-		6: $dost-gray,
-		7: color.mix($dost-gray, $dost-white, 85%),
-		8: color.mix($dost-night, $dost-white, 70%),
-		9: color.mix($dost-night, $dost-white, 80%),
-		10: color.mix($dost-night, $dost-white, 85%),
-		11: color.mix($dost-night, $dost-white, 90%),
-		12: $dost-night,
-		13: $dost-night-deep,
+$neutral: (
+	0: #ffffff, 1: #f5f5f5, 2: #ececec, 3: #e2e2e2,
+	4: #cfcfcf, 5: #b7b7b7, 6: #9c9c9c, 7: #818181,
+	8: #656565, 9: #585858, 10: #414141, 11: #333333,
+	12: #282828, 13: #111111,
+);
+$accent-scale: color-scale($accent);
+// Light Ant Design presets, indexed 0–9 in Morph.
+$status-scales: (
+	"success": (
+		0: #f6ffed, 1: #d9f7be, 2: #b7eb8f, 3: #95de64, 4: #73d13d,
+		5: #52c41a, 6: #389e0d, 7: #237804, 8: #135200, 9: #092b00,
 	),
-	"accent": $green-scale,
-	"success": $green-scale,
-	"attention": $red-scale,
-	"danger": $red-scale,
+	"attention": (
+		0: #fffbe6, 1: #fff1b8, 2: #ffe58f, 3: #ffd666, 4: #ffc53d,
+		5: #faad14, 6: #d48806, 7: #ad6800, 8: #874d00, 9: #613400,
+	),
+	"danger": (
+		0: #fff1f0, 1: #ffccc7, 2: #ffa39e, 3: #ff7875, 4: #ff4d4f,
+		5: #f5222d, 6: #cf1322, 7: #a8071a, 8: #820014, 9: #5c0011,
+	),
+	"info": (
+		0: #e6f4ff, 1: #bae0ff, 2: #91caff, 3: #69b1ff, 4: #4096ff,
+		5: #1677ff, 6: #0958d9, 7: #003eb3, 8: #002c8c, 9: #001d66,
+	),
 );
+$original-scales: map.merge((
+	"neutral": $neutral,
+	"accent": $accent-scale,
+), $status-scales);
+// Older selection files only contain role assignments.
+$shade-overrides: map.get(meta.module-variables("palette"), "shade-overrides") !default;
+$theme-default-base-colors: $original-scales;
+@if $shade-overrides {
+	$theme-default-base-colors: map.deep-merge($original-scales, $shade-overrides);
+}
+$neutral: map.get($theme-default-base-colors, "neutral");
+$neutral: map.merge($neutral, ("white": map.get($neutral, 0), "black": map.get($neutral, 13)));
+$theme-default-base-colors: map.set($theme-default-base-colors, "neutral", $neutral);
+$accent-scale: map.get($theme-default-base-colors, "accent");
+$status-scales: map.remove($theme-default-base-colors, "neutral", "accent");
+
+@function contrast($first, $second) {
+	$a: color.channel($first, "y", $space: xyz-d65) + 0.05;
+	$b: color.channel($second, "y", $space: xyz-d65) + 0.05;
+	@return math.div(math.max($a, $b), math.min($a, $b));
+}
+
+$button: map.get($accent-scale, 5);
+$on-accent-step: 0;
+$on-accent: map.get($neutral, 0);
+@if contrast($on-accent, $button) < 4.5 {
+	$on-accent-step: if(contrast(map.get($neutral, 13), $button) >= 4.5, 13, null);
+	$on-accent: if($on-accent-step == null, black, map.get($neutral, $on-accent-step));
+}
+$muted-step: if($on-accent-step == 0, 2, 11);
+$muted-on-accent: map.get($neutral, $muted-step);
+@if contrast($muted-on-accent, $button) < 4.5 {
+	$muted-step: $on-accent-step;
+	$muted-on-accent: $on-accent;
+}
+$hover-step: 6;
+@if map.get($accent-scale, 6) == $button or contrast($on-accent, map.get($accent-scale, 6)) < 4.5 {
+	$hover-step: 4;
+}
+$accent-hover: map.get($accent-scale, $hover-step);
+$accent-ink-step: 5;
+@while contrast(map.get($accent-scale, $accent-ink-step), map.get($neutral, 3)) < 4.5 and $accent-ink-step < 9 {
+	$accent-ink-step: $accent-ink-step + 1;
+}
+$accent-ink: map.get($accent-scale, $accent-ink-step);
+$ink-hover-step: math.min(9, $accent-ink-step + 1);
+$accent-ink-hover: map.get($accent-scale, $ink-hover-step);
+$on-accent-source: if($on-accent-step == null, black, ("neutral", $on-accent-step));
 
 /* ======================================================
   2.0 SEMANTIC COLORS
 ====================================================== */
-$theme-default-colors: (
+$role-shades: (
 	"background": (
 		"neutral": (
 			1: (
-				"rest": map-get-nested($theme-default-base-colors, "neutral", 0),
-				"hover": map-get-nested($theme-default-base-colors, "neutral", 1),
+				"rest": ("neutral", 0),
+				"hover": ("neutral", 1),
 			),
 			2: (
-				"rest": map-get-nested($theme-default-base-colors, "neutral", 1),
-				"hover": map-get-nested($theme-default-base-colors, "neutral", 2),
+				"rest": ("neutral", 1),
+				"hover": ("neutral", 2),
 			),
 			3: (
-				"rest": map-get-nested($theme-default-base-colors, "neutral", 2),
-				"hover": map-get-nested($theme-default-base-colors, "neutral", 3),
+				"rest": ("neutral", 2),
+				"hover": ("neutral", 3),
 			),
 		),
-		"disabled": map-get-nested($theme-default-base-colors, "neutral", 2),
-		"inverted": map-get-nested($theme-default-base-colors, "neutral", 13),
+		"disabled": ("neutral", 2),
+		"inverted": ("neutral", 13),
 		"accent": (
 			1: (
-				"rest": map-get-nested($theme-default-base-colors, "accent", 5),
-				"hover": map-get-nested($theme-default-base-colors, "accent", 6),
+				"rest": ("accent", 5),
+				"hover": ("accent", $hover-step),
 			),
 			2: (
-				"rest": map-get-nested($theme-default-base-colors, "accent", 0),
-				"hover": map-get-nested($theme-default-base-colors, "accent", 1),
+				"rest": ("accent", 0),
+				"hover": ("accent", 1),
 			),
 		),
-		"success": (
-			1: (
-				"rest": map-get-nested($theme-default-base-colors, "success", 5),
-				"hover": map-get-nested($theme-default-base-colors, "success", 6),
-			),
-			2: (
-				"rest": map-get-nested($theme-default-base-colors, "success", 0),
-				"hover": map-get-nested($theme-default-base-colors, "success", 1),
-			),
-		),
-		"attention": (
-			1: (
-				"rest": map-get-nested($theme-default-base-colors, "attention", 5),
-				"hover": map-get-nested($theme-default-base-colors, "attention", 6),
-			),
-			2: (
-				"rest": map-get-nested($theme-default-base-colors, "attention", 0),
-				"hover": map-get-nested($theme-default-base-colors, "attention", 1),
-			),
-		),
-		"danger": (
-			1: (
-				"rest": map-get-nested($theme-default-base-colors, "danger", 5),
-				"hover": map-get-nested($theme-default-base-colors, "danger", 6),
-			),
-			2: (
-				"rest": map-get-nested($theme-default-base-colors, "danger", 0),
-				"hover": map-get-nested($theme-default-base-colors, "danger", 1),
-			),
-		),
-		"backdrop": rgb(map-get-nested($theme-default-base-colors, "neutral", "black"), 0.4),
+		"backdrop": color-mix(in srgb, var(--clr-background-inverted) 40%, transparent),
 	),
 	"foreground": (
 		"neutral": (
-			1: map-get-nested($theme-default-base-colors, "neutral", 13),
-			2: map-get-nested($theme-default-base-colors, "neutral", 10),
-			3: map-get-nested($theme-default-base-colors, "neutral", 8),
+			1: ("neutral", 13),
+			2: ("neutral", 7),
+			3: ("neutral", 6),
 		),
-		"disabled": map-get-nested($theme-default-base-colors, "neutral", 7),
-		"on-emphasis": map-get-nested($theme-default-base-colors, "neutral", 0),
-		"inverted": map-get-nested($theme-default-base-colors, "neutral", 0),
+		"control-icon": ("neutral", 8),
+		"disabled": ("neutral", 7),
+		"on-emphasis": $on-accent-source,
+		"inverted": ("neutral", 0),
 		"link": (
 			1: (
-				"rest": map-get-nested($theme-default-base-colors, "accent", 5),
-				"hover": map-get-nested($theme-default-base-colors, "accent", 6),
+				"rest": ("accent", $accent-ink-step),
+				"hover": ("accent", $ink-hover-step),
 			),
 			2: (
-				"rest": map-get-nested($theme-default-base-colors, "neutral", 10),
-				"hover": map-get-nested($theme-default-base-colors, "accent", 6),
+				"rest": ("neutral", 10),
+				"hover": ("accent", $ink-hover-step),
 			),
 			"on-emphasis": (
-				"rest": map-get-nested($theme-default-base-colors, "neutral", 0),
-				"hover": map-get-nested($theme-default-base-colors, "neutral", 2),
+				"rest": $on-accent-source,
+				"hover": if($muted-step == null, black, ("neutral", $muted-step)),
 			),
 		),
-		"accent": map-get-nested($theme-default-base-colors, "accent", 5),
-		"success": map-get-nested($theme-default-base-colors, "success", 5),
-		"attention": map-get-nested($theme-default-base-colors, "attention", 5),
-		"danger": map-get-nested($theme-default-base-colors, "danger", 5),
+		"accent": ("accent", $accent-ink-step),
 	),
 	"border": (
 		"neutral": (
-			1: map-get-nested($theme-default-base-colors, "neutral", 8),
-			2: map-get-nested($theme-default-base-colors, "neutral", 6),
+			1: ("neutral", 7),
+			2: ("neutral", 4),
 		),
 		"on-emphasis": (
-			1: map-get-nested($theme-default-base-colors, "neutral", 0),
-			2: map-get-nested($theme-default-base-colors, "neutral", 0),
+			1: ("neutral", 0),
+			2: ("neutral", 0),
 		),
-		"disabled": map-get-nested($theme-default-base-colors, "neutral", 7),
+		"disabled": ("neutral", 7),
 		"accent": (
-			1: map-get-nested($theme-default-base-colors, "accent", 5),
-			2: map-get-nested($theme-default-base-colors, "accent", 3),
-		),
-		"success": (
-			1: map-get-nested($theme-default-base-colors, "success", 5),
-			2: map-get-nested($theme-default-base-colors, "success", 3),
-		),
-		"attention": (
-			1: map-get-nested($theme-default-base-colors, "attention", 5),
-			2: map-get-nested($theme-default-base-colors, "attention", 3),
-		),
-		"danger": (
-			1: map-get-nested($theme-default-base-colors, "danger", 5),
-			2: map-get-nested($theme-default-base-colors, "danger", 3),
+			1: ("accent", $accent-ink-step),
+			2: ("accent", 3),
 		),
 	),
 	"focus": (
-		"outline-color": map-get-nested($theme-default-base-colors, "accent", 5),
-		"shadow-color": map-get-nested($theme-default-base-colors, "neutral", "white"),
+		"outline-color": ("accent", $accent-ink-step),
+		"shadow-color": ("neutral", 0),
 	),
 );
+
+@each $name in map.keys($status-scales) {
+	$role-shades: map.set($role-shades, "background", $name, (
+		1: ("rest": ($name, 5), "hover": ($name, 6)),
+		2: ("rest": ($name, 0), "hover": ($name, 1)),
+	));
+	$role-shades: map.set($role-shades, "border", $name, (1: ($name, 5), 2: ($name, 2)));
+	$role-shades: map.set($role-shades, "foreground", $name, ($name, 5));
+	$role-shades: map.set($role-shades, "foreground", "#{$name}-icon", ($name, 5));
+}
+
+@function assigned-color($name, $default) {
+	$shade: if(map.has-key(palette.$assignments, $name), map.get(palette.$assignments, $name), $default);
+	@if meta.type-of($shade) != "list" { @return $shade; }
+	$color: map.get($theme-default-base-colors, $shade...);
+	@if $color == null { @error "Unknown palette shade for #{$name}: #{$shade}"; }
+	@if $name == "--clr-background-backdrop" { @return color.change($color, $alpha: 0.4); }
+	@return $color;
+}
+
+@function apply-assignments($tokens, $prefix: "--clr") {
+	@each $key, $value in $tokens {
+		$name: "#{$prefix}-#{$key}";
+		@if meta.type-of($value) == "map" {
+			$tokens: map.set($tokens, $key, apply-assignments($value, $name));
+		} @else {
+			$tokens: map.set($tokens, $key, assigned-color($name, $value));
+		}
+	}
+	@return $tokens;
+}
+
+$theme-default-colors: apply-assignments($role-shades);
 
 /* ======================================================
   3.0 SHADOWS
 ====================================================== */
 $shadow-color: map.get($theme-default-base-colors, "neutral", "black");
+@function theme-shadow($name, $ambient, $offset, $blur) {
+	$ink: assigned-color("--shadow-#{$name}", $shadow-color);
+	@return "0 0 #{$ambient} #{rgb($ink, 0.12)}, 0 #{$offset} #{$blur} #{rgb($ink, 0.14)}";
+}
 $theme-default-shadows: (
-	"xs": "0 0 2px #{rgb($shadow-color, 0.12)}, 0 1px 2px #{rgb($shadow-color, 0.14)}",
-	"sm": "0 0 2px #{rgb($shadow-color, 0.12)}, 0 2px 4px #{rgb($shadow-color, 0.14)}",
-	"md": "0 0 2px #{rgb($shadow-color, 0.12)}, 0 4px 8px #{rgb($shadow-color, 0.14)}",
-	"lg": "0 0 2px #{rgb($shadow-color, 0.12)}, 0 8px 16px #{rgb($shadow-color, 0.14)}",
-	"xl": "0 0 8px #{rgb($shadow-color, 0.12)}, 0 14px 28px #{rgb($shadow-color, 0.14)}",
+	"xs": theme-shadow("xs", 2px, 1px, 2px),
+	"sm": theme-shadow("sm", 2px, 2px, 4px),
+	"md": theme-shadow("md", 2px, 4px, 8px),
+	"lg": theme-shadow("lg", 2px, 8px, 16px),
+	"xl": theme-shadow("xl", 8px, 14px, 28px),
 );

@@ -53,7 +53,7 @@
 	overflow: hidden;
 	pointer-events: none;
 	background: transparent;
-	border: get-token("border-width", "sm") solid get-token("color", "border", "neutral", 2);
+	border: get-token("border-width", "sm") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "xs");
 
 	@include transition(all, 100, "prod-standard");
@@ -102,6 +102,7 @@
 	padding-inline-start: get-token("space", 050);
 	padding-inline-end: get-token("space", 075);
 	@include type.text-style("control");
+	font-weight: var(--type-label-weight);
 	color: get-token("color", "foreground", "neutral", 1);
 	cursor: pointer;
 

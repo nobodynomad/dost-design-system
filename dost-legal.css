@@ -1,0 +1,35 @@
+.legal-page { overflow-wrap: anywhere; }
+.legal-document { max-inline-size: 60rem; margin-inline: auto; }
+.legal-language { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block-end: clamp(1.5rem, 3cqw, 2.5rem); }
+.legal-language [aria-current="page"] { color: var(--clr-foreground-accent); }
+.legal-document h1 { font: var(--type-title-font); letter-spacing: var(--type-title-tracking); text-wrap: balance; hyphens: auto; }
+.legal-subtitle { margin-block-start: .75rem; }
+.legal-meta { margin-block-start: .75rem; color: var(--clr-foreground-link-2-rest); }
+.legal-body { margin-block-start: clamp(2rem, 4cqw, 3rem); }
+.legal-body h2 { margin-block: clamp(2rem, 4cqw, 3rem) 1rem; text-wrap: balance; }
+.legal-body p + p, .legal-body :is(p, ol, ul, table) + :is(p, ol, ul, table) { margin-block-start: 1rem; }
+.legal-body :is(ol, ul) { padding-inline-start: 1.5rem; }
+.legal-body ol { list-style: decimal; }
+.legal-body ul { list-style: disc; }
+.legal-body li + li { margin-block-start: .625rem; }
+.legal-body li > ul { margin-block-start: .625rem; list-style: "– "; }
+.legal-body strong { font-weight: var(--type-label-weight); }
+.legal-table { inline-size: 100%; border-collapse: collapse; font: var(--type-body-small-font); hyphens: auto; }
+.legal-table :is(th, td) { padding: .75rem; border: 1px solid var(--clr-border-neutral-2); text-align: start; vertical-align: top; }
+.legal-table th { background: var(--clr-background-neutral-2-rest); font: var(--type-label-font); }
+.legal-table__label { display: none; }
+.legal-related { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block-start: clamp(2.5rem, 5cqw, 4rem); }
+.site-footer__socials > .footer-unavailable { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; }
+.site-footer__links > .footer-unavailable { padding-block: 5px; }
+
+@container (max-width: 48rem) {
+  .legal-table, .legal-table tbody, .legal-table tr, .legal-table td { display: block; inline-size: 100%; }
+  .legal-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .legal-table tr { padding-block: .5rem; border-block-start: 1px solid var(--clr-border-neutral-2); }
+  .legal-table tr:last-child { border-block-end: 1px solid var(--clr-border-neutral-2); }
+  .legal-table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1rem; padding: .5rem 0; border: 0; }
+  .legal-table__label { display: block; font: var(--type-label-font); }
+}
+@container (max-width: 30rem) {
+  .legal-table td { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}

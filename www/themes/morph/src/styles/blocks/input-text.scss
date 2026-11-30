@@ -16,7 +16,7 @@
 	padding-inline: get-token("space", 100);
 	cursor: text;
 	background-color: get-token("color", "background", "neutral", 1, "rest");
-	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 2);
+	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "sm");
 
 	// Adjust horizontal padding based on trailing action
@@ -53,11 +53,6 @@
 	background-color: transparent;
 	border: 0;
 
-	// Placeholder
-	&::placeholder {
-		color: get-token("color", "foreground", "neutral", 3);
-	}
-
 	// Focus state
 	&:focus-visible {
 		outline: 0;
@@ -81,7 +76,7 @@
 /––––––––––––––––––––––––------------ */
 .input-text__icon {
 	--icon-size: #{get-token("icon-size", "md")};
-	--icon-color: #{get-token("color", "foreground", "neutral", 3)};
+	--icon-color: #{get-token("color", "foreground", "control-icon")};
 
 	flex-shrink: 0;
 	align-self: center;
@@ -97,9 +92,9 @@
 	align-items: center;
 	justify-content: center;
 	padding-inline: get-token("space", 050);
-	color: get-token("color", "foreground", "neutral", 3);
+	color: get-token("color", "foreground", "control-icon");
 	cursor: pointer;
-	background-color: none;
+	background-color: transparent;
 	border: 0;
 
 	&[hidden] {
@@ -129,10 +124,6 @@
 
 /* 2.1 ERROR
 /––––––––––––––––––––––––------------ */
-.input-text[data-validation-status="error"] {
-	border-color: get-token("color", "border", "danger", 1);
-
-	&:focus-within {
-		outline-color: get-token("color", "border", "danger", 1);
-	}
+.input-text[data-validation-status="error"]:focus-within {
+	outline-color: get-token("color", "border", "danger", 1);
 }

@@ -17,7 +17,7 @@
 	block-size: get-token("control-size", "md");
 	cursor: pointer;
 	background-color: get-token("color", "background", "neutral", 1, "rest");
-	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 2);
+	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "sm");
 
 	// Focus state
@@ -32,7 +32,7 @@
 	position: absolute;
 	inset-block-start: 50%;
 	inset-inline-end: get-token("space", 100);
-	color: get-token("color", "foreground", "neutral", 3);
+	color: get-token("color", "foreground", "control-icon");
 	pointer-events: none;
 	transform: translateY(-50%);
 }
@@ -61,10 +61,6 @@
 
 /* 2.1 ERROR
 /––––––––––––––––––––––––------------ */
-.select[data-validation-status="error"] {
-	border-color: get-token("color", "border", "danger", 1);
-
-	&:focus-within {
-		outline-color: get-token("color", "border", "danger", 1);
-	}
+.select[data-validation-status="error"]:focus-within {
+	outline-color: get-token("color", "border", "danger", 1);
 }

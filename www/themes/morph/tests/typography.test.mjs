@@ -24,6 +24,8 @@ test('every reference role resolves from the built shared scale at all three siz
     assert.ok(metrics.title.size > metrics.heading.size);
     assert.ok(metrics.heading.size >= metrics.body.size);
     assert.equal(metrics.body.weight, 300, 'Light is the explicit Bounded body choice');
+    assert.equal(metrics.control.weight, 300, 'field values use Light');
+    assert.equal(metrics.label.weight, 400, 'interface labels use Regular');
     assert.equal(metrics.control.size, 16, 'editable controls must not trigger mobile zoom');
     assert.ok(metrics['body-small'].leading >= 1.4);
     for (const metric of Object.values(metrics)) assert.ok(metric.size >= 13);

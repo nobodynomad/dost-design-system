@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru" data-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бортовой автомобиль DOST CV-110 / CV-115</title>
+  <link rel="stylesheet" href="www/themes/morph/assets/styles/main.css?v=9">
+  <link rel="stylesheet" href="dost-model.css?v=54">
+  <link rel="stylesheet" href="dost-flatbed.css?v=4">
+  <link rel="stylesheet" href="model-assets/gallery/gallery.css?v=1">
+  <script src="model-assets/gallery/gallery.js?v=1" defer></script>
+  <script src="www/themes/morph/assets/scripts/main.js" defer></script>
+  <script src="model-assets/localization/uz.js" defer></script>
+  <script src="dost-navigation.js?v=3" defer></script>
+  <script src="dost-feedback.js?v=8" defer></script>
+  <script src="palette-sync.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="page-wrap site-header__inner">
+      <a class="site-logo" href="dost-home.html" aria-label="DOST — главная">
+        <img src="www/themes/morph/src/images/brand/dost-logo-dark.svg" alt="" width="144" height="17">
+      </a>
+      <details class="site-menu" open>
+        <summary class="site-menu__toggle" aria-label="Основное меню"><svg class="icon icon--lg menu-icon--open" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-navigation-regular"></use></svg><svg class="icon icon--lg menu-icon--close" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-dismiss-regular"></use></svg></summary>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="dost-about.html">О нас</a>
+          <details class="models-menu" name="site-navigation">
+            <summary>Модельный ряд <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-down-regular"></use></svg></summary>
+            <div class="models-menu__panel">
+              <div class="page-wrap models-menu__inner">
+                <div class="models-menu__categories">
+                  <a href="#models-catalog">Коммерческий транспорт</a>
+                  <a href="dost-special.html">Шасси и спецтехника</a>
+                </div>
+                <div class="models-menu__catalog" id="models-catalog">
+                  <p>Коммерческий транспорт</p>
+                  <div class="models-menu__vehicles">
+                    <a href="#top" aria-current="page"><img src="model-assets/navigation/flatbed.webp" alt="" width="1800" height="1400" loading="lazy">Бортовой автомобиль</a>
+                    <a href="dost-model.html"><img src="model-assets/dost-single.webp" alt="" width="1800" height="1400" loading="lazy">Цельнометаллический фургон</a>
+                    <a href="dost-bus.html"><img src="model-assets/navigation/bus.webp" alt="" width="1800" height="1400" loading="lazy">Пассажирский автобус</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <a href="dost-news.html">Новости</a>
+          <a href="dost-service.html">Сервис и гарантия</a>
+          <a href="dost-dealers.html">Дилеры</a>
+          <a href="dost-contacts.html">Контакты</a>
+        </nav>
+      </details>
+      <div class="site-tools">
+        <a class="site-tools__phone" href="tel:+998909157009" aria-label="Позвонить +998 90 915 70 09">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg><span>+998 90 915 70 09</span>
+        </a>
+        <details class="site-language" name="site-navigation">
+          <summary aria-label="Язык сайта, русский">RU <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-down-regular"></use></svg></summary>
+          <div class="site-language__options">
+            <span aria-current="true">Русский</span>
+            <a href="?lang=uz" hreflang="uz" lang="uz">O‘zbekcha</a>
+          </div>
+        </details>
+        <button class="site-tools__search" type="button" popovertarget="site-search" aria-label="Поиск по сайту"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-search-regular"></use></svg></button>
+      </div>
+    </div>
+    <div class="header-search" id="site-search" popover>
+      <div class="page-wrap header-search__inner">
+        <form action="https://dostauto.uz/search/" method="get" role="search">
+          <input type="hidden" name="lang" value="ru">
+          <input type="search" id="site-query" name="query" aria-label="Поиск по сайту" placeholder="Поиск по сайту…" required autofocus>
+          <button type="submit" aria-label="Найти"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-search-regular"></use></svg></button>
+        </form>
+        <button type="button" popovertarget="site-search" popovertargetaction="hide" aria-label="Закрыть поиск"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-dismiss-regular"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="hero-shell">
+    <section class="hero" aria-labelledby="model-title">
+      <!-- shortcut: generated model images are illustrative; replace them with approved DOST photography when available. -->
+      <img class="hero__image" src="model-assets/flatbed/hero.png" alt="" width="1672" height="941" fetchpriority="high">
+      <div class="page-wrap hero__content">
+        <h1 id="model-title">Грузовой автомобиль <span class="hero__subtitle text-title">с&nbsp;бортовой платформой DOST</span> <span class="hero__codes text-title">CV-110 / CV-115</span></h1>
+        <p class="hero__price text-metric">от 281&nbsp;000&nbsp;000&nbsp;сум</p>
+        <div class="hero__actions" hidden>
+          <button class="btn btn--primary btn--lg" type="button">Скачать брошюру</button>
+          <a class="btn btn--lg" href="#feedback">Расчёт кредита</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section section--specifications" id="specifications" aria-labelledby="specifications-heading">
+      <div class="page-wrap">
+        <h2 id="specifications-heading">Основные характеристики</h2>
+        <dl class="specifications" tabindex="0" aria-labelledby="specifications-heading">
+          <div class="specifications__item"><dt>Грузо&shy;подъёмность</dt><dd><svg class="icon specifications__icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-vehicle-truck-cube-regular"></use></svg>до 1&nbsp;400&nbsp;кг</dd></div>
+          <div class="specifications__item"><dt>Полная масса</dt><dd><svg class="icon specifications__icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-box-regular"></use></svg>3&nbsp;500&nbsp;кг</dd></div>
+          <div class="specifications__item"><dt>Бензиновый двигатель</dt><dd><svg class="icon specifications__icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-engine-regular"></use></svg>Evotech A275<br>2,7&nbsp;л</dd></div>
+          <div class="specifications__item"><dt>Экологи&shy;ческий класс</dt><dd><svg class="icon specifications__icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-leaf-one-regular"></use></svg>Евро-5</dd></div>
+          <div class="specifications__item"><dt>Гарантия</dt><dd><svg class="icon specifications__icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-shield-checkmark-regular"></use></svg>3 года или<br>200&nbsp;000 км</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--configurations" id="configurations" aria-labelledby="configurations-heading">
+      <div class="page-wrap">
+        <h2 id="configurations-heading">Конфигурация</h2>
+        <div class="configurations">
+          <article class="configuration">
+            <img class="configuration__image" src="model-assets/flatbed/single-light.png" alt="Бортовой автомобиль с однорядной кабиной" width="1672" height="941" loading="lazy">
+            <h3>Автомобиль DOST CV-110</h3>
+            <p class="configuration__seats">Однорядная кабина (3&nbsp;места)</p>
+            <dl class="configuration__specs">
+              <div><dt>Габаритные размеры (Д × Ш × В)</dt><dd>6&nbsp;709 × 2&nbsp;068 × 2&nbsp;140&nbsp;мм</dd></div>
+              <div><dt>Колёсная база</dt><dd>3&nbsp;745&nbsp;мм</dd></div>
+              <div><dt>Грузоподъёмность</dt><dd>до 1&nbsp;400&nbsp;кг</dd></div>
+            </dl>
+          </article>
+          <article class="configuration">
+            <img class="configuration__image" src="model-assets/flatbed/double-light.png" alt="Бортовой автомобиль с двухрядной кабиной" width="1672" height="941" loading="lazy">
+            <h3>Автомобиль DOST CV-115</h3>
+            <p class="configuration__seats">Двухрядная кабина (до&nbsp;7&nbsp;мест)</p>
+            <dl class="configuration__specs">
+              <div><dt>Габаритные размеры (Д × Ш × В)</dt><dd>6&nbsp;373 × 2&nbsp;160 × 2&nbsp;175&nbsp;мм</dd></div>
+              <div><dt>Колёсная база</dt><dd>3&nbsp;745&nbsp;мм</dd></div>
+              <div><dt>Грузоподъёмность</dt><dd>до 1&nbsp;255&nbsp;кг</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cargo" id="cargo" aria-labelledby="cargo-heading">
+      <div class="page-wrap">
+        <h2 id="cargo-heading">Грузовые возможности</h2>
+        <div class="flatbed-cargo">
+          <img class="flatbed-cargo__image" src="model-assets/flatbed/cargo.png" alt="Грузовая платформа бортового автомобиля" width="1536" height="1024" loading="lazy">
+          <div class="flatbed-cargo__details">
+            <h3>Бортовая платформа</h3>
+            <dl class="cargo__specs">
+              <div><dt>Платформа</dt><dd>Стальная</dd></div>
+              <div><dt>Борта</dt><dd>Откидные с трёх сторон</dd></div>
+              <div><dt>Пол</dt><dd>Транспортная фанера</dd></div>
+              <div><dt>Тент</dt><dd>Опционально, по заказу</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--comfort" id="comfort" aria-labelledby="comfort-heading">
+      <!-- shortcut: cabin images are illustrative; replace them with approved model photos when available. -->
+      <div class="page-wrap">
+        <h2 id="comfort-heading">Кабина и комфорт</h2>
+        <div class="comfort">
+          <article class="comfort-card">
+            <img class="comfort-card__image" src="model-assets/vehicle/cabin-dashboard.jpg" alt="Руль и приборная панель автомобиля" width="1672" height="941" loading="lazy">
+            <h3>Информативная приборная панель</h3>
+            <p>Основные показатели движения и состояния автомобиля видны водителю в&nbsp;пути</p>
+          </article>
+          <article class="comfort-card">
+            <img class="comfort-card__image" src="model-assets/vehicle/cabin-seats.jpg" alt="Сиденья в кабине автомобиля" width="1672" height="941" loading="lazy">
+            <h3>Сиденье водителя с регулировками</h3>
+            <p>Настройте положение сиденья под себя, чтобы было удобно за рулём</p>
+          </article>
+          <article class="comfort-card">
+            <img class="comfort-card__image" src="model-assets/vehicle/cabin-connection.jpg" alt="Панель управления в кабине автомобиля" width="1672" height="941" loading="lazy">
+            <h3>Кондиционер</h3>
+            <p>Охлаждает воздух в&nbsp;кабине в&nbsp;жаркую погоду. Доступен по&nbsp;заказу</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--technical" id="technical" aria-labelledby="technical-heading">
+      <div class="page-wrap">
+        <h2 id="technical-heading">Технические характеристики</h2>
+        <div class="tabs technical-tabs">
+          <div class="tabs__list" role="tablist" aria-label="Разделы технических характеристик">
+            <button class="tabs__trigger" type="button" aria-selected="true">Основные параметры</button>
+            <button class="tabs__trigger" type="button" aria-selected="false">Двигатель и трансмиссия</button>
+            <button class="tabs__trigger" type="button" aria-selected="false">Шасси и тормоза</button>
+            <button class="tabs__trigger" type="button" aria-selected="false">Массы</button>
+            <button class="tabs__trigger" type="button" aria-selected="false">Комплектация</button>
+          </div>
+          <div class="technical-content">
+            <div class="tabs__panels">
+              <div class="tabs__panel">
+                <table class="technical-table">
+                  <caption class="sr-only">Основные параметры</caption>
+                  <thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Тип кабины</th><td><span class="technical-table__model">CV-110</span> — однорядная<br><span class="technical-table__model">CV-115</span> — двухрядная</td></tr>
+                    <tr><th scope="row">Габаритные размеры (Д × Ш × В), мм</th><td><span class="technical-table__model">CV-110</span> — 6&nbsp;669–6&nbsp;709 × 2&nbsp;068–2&nbsp;160 × 2&nbsp;140<br><span class="technical-table__model">CV-115</span> — 6&nbsp;333–6&nbsp;373 × 2&nbsp;068–2&nbsp;160 × 2&nbsp;175</td></tr>
+                    <tr><th scope="row">Колёсная база, мм</th><td>3&nbsp;745</td></tr>
+                    <tr><th scope="row">Места в кабине</th><td><span class="technical-table__model">CV-110</span> — 3 (2 + водитель)<br><span class="technical-table__model">CV-115</span> — до 7 (6 + водитель)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tabs__panel" hidden>
+                <table class="technical-table">
+                  <caption class="sr-only">Двигатель и трансмиссия</caption>
+                  <thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Модель двигателя</th><td>Evotech A275</td></tr>
+                    <tr><th scope="row">Тип двигателя</th><td>Бензиновый, четырёхтактный, атмосферный</td></tr>
+                    <tr><th scope="row">Рабочий объём, см³</th><td>2&nbsp;690</td></tr>
+                    <tr><th scope="row">Экологический класс</th><td>Евро-5</td></tr>
+                    <tr><th scope="row">Максимальная мощность</th><td>78,5 кВт (106,8 л.с.) при 4&nbsp;000 об/мин</td></tr>
+                    <tr><th scope="row">Максимальный крутящий момент</th><td>220,5 Н·м при 2&nbsp;350 ± 150 об/мин</td></tr>
+                    <tr><th scope="row">Тип топлива</th><td>Неэтилированный бензин АИ-92 и выше</td></tr>
+                    <tr><th scope="row">Объём топливного бака, л</th><td>80</td></tr>
+                    <tr><th scope="row">Коробка передач</th><td>Механическая, 5-ступенчатая, полностью синхронизированная</td></tr>
+                    <tr><th scope="row">Главная передача</th><td>4,3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tabs__panel" hidden>
+                <table class="technical-table">
+                  <caption class="sr-only">Шасси и тормоза</caption>
+                  <thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Колёсная формула</th><td>4 × 2</td></tr>
+                    <tr><th scope="row">Тип привода</th><td>Задний</td></tr>
+                    <tr><th scope="row">Дорожный просвет, мм</th><td>170</td></tr>
+                    <tr><th scope="row">Передняя подвеска</th><td>Независимая пружинная</td></tr>
+                    <tr><th scope="row">Задняя подвеска</th><td>Рессорная, со стабилизатором поперечной устойчивости</td></tr>
+                    <tr><th scope="row">Рулевое управление</th><td>Реечное, с гидроусилителем</td></tr>
+                    <tr><th scope="row">Тип тормозной системы</th><td>Гидравлическая, двухконтурная</td></tr>
+                    <tr><th scope="row">Тормозные механизмы</th><td>Дисковые на всех колёсах</td></tr>
+                    <tr><th scope="row">ABS</th><td>Есть</td></tr>
+                    <tr><th scope="row">Размер шин</th><td>185/75R16C (104/102 Q)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tabs__panel" hidden>
+                <table class="technical-table">
+                  <caption class="sr-only">Массы</caption>
+                  <thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Технически допустимая максимальная масса, кг</th><td>3&nbsp;500</td></tr>
+                    <tr><th scope="row">Снаряжённая масса, кг</th><td><span class="technical-table__model">CV-110</span> — 2&nbsp;100–2&nbsp;125<br><span class="technical-table__model">CV-115</span> — 2&nbsp;245–2&nbsp;260</td></tr>
+                    <tr><th scope="row">Грузоподъёмность, кг</th><td><span class="technical-table__model">CV-110</span> — 1&nbsp;375–1&nbsp;400<br><span class="technical-table__model">CV-115</span> — 1&nbsp;240–1&nbsp;255</td></tr>
+                    <tr><th scope="row">Нагрузка на переднюю ось, кг</th><td><span class="technical-table__model">CV-110</span> — 1&nbsp;285<br><span class="technical-table__model">CV-115</span> — 1&nbsp;500</td></tr>
+                    <tr><th scope="row">Нагрузка на заднюю ось, кг</th><td><span class="technical-table__model">CV-110</span> — 2&nbsp;215<br><span class="technical-table__model">CV-115</span> — 2&nbsp;000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tabs__panel" hidden>
+                <table class="technical-table">
+                  <caption class="sr-only">Комплектация</caption>
+                  <thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Материал платформы</th><td>Стальная</td></tr>
+                    <tr><th scope="row">Борта платформы</th><td>Откидные с трёх сторон</td></tr>
+                    <tr><th scope="row">Материал пола</th><td>Транспортная фанера</td></tr>
+                    <tr><th scope="row">Тент</th><td>Опционально, по заказу</td></tr>
+                    <tr><th scope="row">Сиденье водителя</th><td>С регулировками</td></tr>
+                    <tr><th scope="row">Кондиционер</th><td>Опционально, по заказу</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="model-technical-media">
+              <!-- shortcut: generated catalog views are illustrative; replace with approved model photography when available. -->
+              <div class="model-gallery" role="region" aria-label="Изображения бортового автомобиля" aria-roledescription="карусель">
+                <div class="model-gallery__stage">
+                  <div class="model-gallery__track" id="model-gallery-track">
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид спереди и сбоку"><img src="model-assets/flatbed/catalog-side.webp" alt="Бортовой DOST, вид спереди и сбоку" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид спереди"><img src="model-assets/flatbed/catalog-front.webp" alt="Бортовой DOST, вид спереди" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид сбоку"><img src="model-assets/gallery/flatbed-side.jpg" alt="Бортовой DOST, вид сбоку" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид сзади и сбоку"><img src="model-assets/gallery/flatbed-rear3.jpg" alt="Бортовой DOST, вид сзади и сбоку" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид сзади"><img src="model-assets/gallery/flatbed-rear.jpg" alt="Бортовой DOST, вид сзади" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST, вид с другой стороны"><img src="model-assets/navigation/flatbed.webp" alt="Бортовой DOST, вид с другой стороны" loading="lazy"></button>
+                    <button class="model-gallery__slide" type="button" aria-label="Увеличить: Бортовой DOST с двухрядной кабиной"><img src="model-assets/gallery/flatbed-crew.jpg" alt="Бортовой DOST с двухрядной кабиной" loading="lazy"></button>
+                  </div>
+                  <button class="btn btn--icon model-gallery__arrow model-gallery__arrow--prev" type="button" data-gallery-prev aria-controls="model-gallery-track" aria-label="Предыдущее изображение"><svg class="btn__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-left-regular"></use></svg></button>
+                  <button class="btn btn--icon model-gallery__arrow model-gallery__arrow--next" type="button" data-gallery-next aria-controls="model-gallery-track" aria-label="Следующее изображение"><svg class="btn__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-right-regular"></use></svg></button>
+                </div>
+                <div class="model-gallery__thumbs" role="group" aria-label="Выбор изображения">
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="true" aria-label="Показать: Бортовой DOST, вид спереди и сбоку"><img src="model-assets/flatbed/catalog-side.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид спереди"><img src="model-assets/flatbed/catalog-front.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сбоку"><img src="model-assets/gallery/flatbed-side.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сзади и сбоку"><img src="model-assets/gallery/flatbed-rear3.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сзади"><img src="model-assets/gallery/flatbed-rear.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид с другой стороны"><img src="model-assets/navigation/flatbed.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-gallery-pick aria-pressed="false" aria-label="Показать: Бортовой DOST с двухрядной кабиной"><img src="model-assets/gallery/flatbed-crew.jpg" alt="" loading="lazy"></button>
+                </div>
+                <span class="sr-only" data-gallery-status aria-live="polite">Изображение 1 из 7</span>
+              </div>
+              <!-- shortcut: illustration is not an approved engineering drawing; replace it when supplied. -->
+              <figure class="technical-visual flatbed-technical-visual">
+                <div class="technical-diagram">
+                  <img src="model-assets/flatbed/dimensions-illustrative.png" alt="Схема бортового автомобиля DOST CV-110, вид сбоку, спереди и сзади" width="1536" height="1024" loading="lazy">
+                  <dl class="technical-diagram__measurements">
+                    <div class="technical-diagram__length"><dt class="sr-only">Длина</dt><dd>6&nbsp;669–6&nbsp;709&nbsp;мм</dd></div>
+                    <div class="technical-diagram__height"><dt class="sr-only">Высота</dt><dd>2&nbsp;140<span class="flatbed-height-unit">&nbsp;мм</span></dd></div>
+                    <div class="technical-diagram__width"><dt class="sr-only">Ширина</dt><dd>2&nbsp;068–<br>2&nbsp;160&nbsp;мм</dd></div>
+                  </dl>
+                </div>
+                <figcaption class="text-caption">DOST CV-110 · однорядная кабина</figcaption>
+              </figure>
+              <dialog class="model-lightbox" aria-labelledby="model-lightbox-title">
+                <h3 class="sr-only" id="model-lightbox-title">Изображения бортового автомобиля</h3>
+                <div class="model-lightbox__top"><button class="btn btn--icon btn--ghost" type="button" data-lightbox-close aria-label="Закрыть" autofocus><svg class="btn__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-dismiss-regular"></use></svg></button></div>
+                <div class="model-lightbox__stage">
+                  <img class="model-lightbox__image" src="model-assets/flatbed/catalog-side.webp" alt="Бортовой DOST, вид спереди и сбоку">
+                  <button class="btn btn--icon model-gallery__arrow model-gallery__arrow--prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение"><svg class="btn__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-left-regular"></use></svg></button>
+                  <button class="btn btn--icon model-gallery__arrow model-gallery__arrow--next" type="button" data-lightbox-next aria-label="Следующее изображение"><svg class="btn__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-chevron-right-regular"></use></svg></button>
+                </div>
+                <div class="model-gallery__thumbs model-lightbox__thumbs" role="group" aria-label="Выбор изображения">
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="true" aria-label="Показать: Бортовой DOST, вид спереди и сбоку"><img src="model-assets/flatbed/catalog-side.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид спереди"><img src="model-assets/flatbed/catalog-front.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сбоку"><img src="model-assets/gallery/flatbed-side.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сзади и сбоку"><img src="model-assets/gallery/flatbed-rear3.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид сзади"><img src="model-assets/gallery/flatbed-rear.jpg" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST, вид с другой стороны"><img src="model-assets/navigation/flatbed.webp" alt="" loading="lazy"></button>
+                  <button class="model-gallery__thumb" type="button" data-lightbox-pick aria-pressed="false" aria-label="Показать: Бортовой DOST с двухрядной кабиной"><img src="model-assets/gallery/flatbed-crew.jpg" alt="" loading="lazy"></button>
+                </div>
+                <span class="sr-only" data-lightbox-status aria-live="polite">Изображение 1 из 7</span>
+              </dialog>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="feedback" aria-labelledby="feedback-heading">
+      <div class="page-wrap">
+        <div class="feedback page-bleed">
+          <div class="feedback__intro">
+            <h2 id="feedback-heading">Остались вопросы?</h2>
+            <p class="feedback__copy">Специалист DOST перезвонит, ответит на&nbsp;ваши вопросы и поможет выбрать бортовой автомобиль для ваших перевозок</p>
+          </div>
+          <form class="feedback__form" action="/api/callback" method="post">
+            <div class="feedback__controls">
+              <div class="form-control">
+                <label class="form-control__label" for="feedback-name">Ваше имя</label>
+                <div class="input-text">
+                  <input class="input-text__input" id="feedback-name" name="name" type="text" autocomplete="given-name" maxlength="100" required
+                         pattern="\s*[^\s\x00-\x1F\x7F][^\x00-\x1F\x7F]*\s*" aria-describedby="feedback-name-error"
+                         data-required-message="Введите имя" data-format-message="Введите имя без служебных символов">
+                </div>
+                <span class="form-control__validation" id="feedback-name-error" data-validation-status="error" hidden>
+                  <svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-error-circle-filled"></use></svg>
+                  <span></span>
+                </span>
+              </div>
+              <div class="form-control">
+                <label class="form-control__label" for="feedback-phone">Номер телефона</label>
+                <div class="input-text">
+                  <input class="input-text__input" id="feedback-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" required
+                         placeholder="+998 90 123 45 67" pattern="\s*\+?(?:[\s\(\).\-]*[0-9]){7,15}[\s\(\).\-]*" aria-describedby="feedback-phone-error"
+                         data-required-message="Введите номер телефона" data-format-message="Введите от 7 до 15 цифр, например +998 90 123 45 67">
+                </div>
+                <span class="form-control__validation" id="feedback-phone-error" data-validation-status="error" hidden>
+                  <svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-error-circle-filled"></use></svg>
+                  <span></span>
+                </span>
+              </div>
+              <button class="btn btn--primary" type="submit">Связаться с нами</button>
+            </div>
+            <div class="feedback__consent">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="feedback-consent" name="consent" value="yes" required aria-describedby="feedback-consent-error" data-required-message="Подтвердите согласие на обработку персональных данных">
+                <span class="checkbox__box"><svg class="checkbox__icon icon" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-checkmark-filled"></use></svg></span>
+                <label class="checkbox__label" for="feedback-consent">Я даю <a href="dost-consent.html">согласие на обработку персональных данных</a> в соответствии с <a href="dost-privacy.html">политикой конфиденциальности</a></label>
+              </div>
+              <span class="form-control__validation" id="feedback-consent-error" data-validation-status="error" hidden>
+                <svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-error-circle-filled"></use></svg>
+                <span></span>
+              </span>
+            </div>
+            <p class="form-control__validation" role="status" aria-atomic="true"></p>
+            <template id="feedback-success">
+              <svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-checkmark-circle-filled"></use></svg>
+              <span>Заявка принята. Специалист перезвонит вам</span>
+            </template>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer__directory">
+      <div class="page-wrap site-footer__main">
+        <div class="site-footer__company">
+          <a class="site-logo" href="dost-home.html" aria-label="DOST — главная"><img src="www/themes/morph/src/images/brand/dost-logo-dark.svg" alt="" width="144" height="17"></a>
+          <p>Официальный дилер грузовых автомобилей в Узбекистане. Продажа, сервис и запчасти для грузового транспорта</p>
+          <address class="site-footer__contacts">
+            <a href="tel:+998909157009"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-call-regular"></use></svg>+998 90 915 70 09</a>
+            <a href="mailto:info@jcv.uz"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-mail-regular"></use></svg>info@jcv.uz</a>
+            <a href="https://dostauto.uz/contacts/?lang=ru"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=2#icon-location-regular"></use></svg>Ташкент, Яшнабадский район, ул. Махтумкули, 1, бизнес-центр «Kayan»</a>
+          </address>
+          <div class="site-footer__socials">
+            <a href="https://dostauto.uz/" aria-label="Facebook"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-facebook"></use></svg><span>Facebook</span></a>
+            <a href="https://instagram.com/dostuzbekistan" aria-label="Instagram"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-instagram"></use></svg><span>Instagram</span></a>
+            <a href="https://dostauto.uz/" aria-label="YouTube"><svg class="icon icon--md" aria-hidden="true" focusable="false"><use href="www/themes/morph/assets/images/sprite.svg?v=4#icon-youtube"></use></svg><span>YouTube</span></a>
+          </div>
+        </div>
+        <nav class="site-footer__links" aria-label="Компания и модельный ряд">
+          <a href="dost-about.html">О нас</a>
+          <a href="dost-home.html#models">Модельный ряд</a>
+          <a href="#top" aria-current="page">DOST Бортовой автомобиль</a>
+          <a href="dost-model.html">DOST Цельнометаллический фургон</a>
+          <a href="dost-bus.html">DOST Пассажирский автобус</a>
+          <a href="dost-special.html">Шасси и спецтехника</a>
+        </nav>
+        <nav class="site-footer__links" aria-label="Разделы сайта">
+          <a href="dost-news.html">Новости</a>
+          <a href="https://dostauto.uz/">Акции</a>
+          <a href="dost-home.html#news">Медиа-центр</a>
+          <a href="https://dostauto.uz/contacts/?lang=ru">Корпоративным клиентам</a>
+          <a href="dost-service.html">Сервис и гарантия</a>
+          <a href="dost-dealers.html">Дилеры</a>
+          <a href="dost-contacts.html">Контакты</a>
+        </nav>
+      </div>
+    </div>
+    <div class="page-wrap site-footer__legal">
+      <p>© 2026 DOST. Все права защищены</p>
+      <a href="dost-privacy.html">Политика конфиденциальности</a>
+      <a href="dost-offer.html">Публичная оферта</a>
+    </div>
+  </footer>
+</body>
+</html>

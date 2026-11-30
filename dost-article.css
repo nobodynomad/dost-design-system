@@ -1,0 +1,30 @@
+.article-heading {
+  padding-block: clamp(2.5rem, 5cqw, 4.5rem) clamp(2.5rem, 4cqw, 3.5rem);
+}
+.article-back { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; }
+.article-date { display: block; margin-block-start: clamp(1.5rem, 3cqw, 2.5rem); color: var(--clr-foreground-link-2-rest); }
+.article-heading h1 { max-inline-size: 24ch; margin-block-start: .75rem; }
+.article-lead { max-inline-size: 56rem; margin-block-start: 1.25rem; }
+.article-hero { margin: 0; }
+.article-hero img { display: block; inline-size: 100%; block-size: auto; max-block-size: 40rem; aspect-ratio: 2.35; object-fit: cover; border-radius: 0; }
+.article-hero--exhibition img { object-position: center 58%; }
+.article-content { padding-block: clamp(3rem, 6cqw, 5.5rem); }
+.article-body { max-inline-size: 48rem; margin-inline: auto; }
+.article-body h2 { margin-block-start: clamp(2rem, 4cqw, 3rem); }
+.article-body p + p, .article-body h2 + p { margin-block-start: 1rem; }
+.article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block-start: 2rem; }
+.article-related { padding-block-end: clamp(3.5rem, 7cqw, 6rem); }
+.article-related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3cqw, 3rem); margin-block-start: 2rem; }
+.article-related__link { display: block; color: var(--clr-foreground-neutral-1); text-decoration: none; }
+.article-related__link:focus-visible { outline: 2px solid var(--clr-focus-outline-color); outline-offset: 4px; }
+.article-related__link img { display: block; inline-size: 100%; aspect-ratio: 1488 / 750; object-fit: cover; }
+.article-related__link time { display: block; margin-block-start: 1rem; color: var(--clr-foreground-link-2-rest); }
+.article-related__link h3 { margin-block-start: .5rem; }
+.article-related__link:hover h3 { color: var(--clr-foreground-link-1-hover); }
+@container (max-width: 52rem) {
+  .article-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 40rem) {
+  .article-hero img { aspect-ratio: 16 / 9; }
+  .article-related__grid { grid-template-columns: minmax(0, 1fr); }
+}

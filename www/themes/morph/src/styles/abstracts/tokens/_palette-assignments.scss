@@ -1,0 +1,16 @@
+// Project selections from the palette editor. Unassigned roles follow the theme.
+$assignments: (
+	"--clr-border-accent-1": ("accent", 5),
+	"--clr-border-accent-2": ("accent", 3),
+	"--clr-border-disabled": ("neutral", 6),
+	"--clr-border-neutral-1": ("neutral", 4),
+	"--clr-border-neutral-2": ("neutral", 3),
+	"--clr-focus-outline-color": ("accent", 5),
+	"--clr-foreground-accent": ("accent", 5),
+	"--clr-foreground-control-icon": ("neutral", 5),
+	"--clr-foreground-disabled": ("neutral", 4),
+	"--clr-foreground-link-1-hover": ("accent", 6),
+	"--clr-foreground-link-1-rest": ("accent", 5),
+	"--clr-foreground-neutral-2": ("neutral", 6),
+	"--clr-foreground-neutral-3": ("neutral", 5),
+);

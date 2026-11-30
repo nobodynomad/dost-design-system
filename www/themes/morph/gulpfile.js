@@ -158,8 +158,9 @@ function scripts() {
 /* 2.2. STYLES
 /––––––––––––––––––––––––*/
 function styles() {
-	return src(paths.src.styles)
-		.pipe(plumber({ errorHandler: onError }))
+	const stage = process.env.MORPH_PALETTE_STAGE;
+	return src(stage ? path.join(stage, 'styles/main.scss') : paths.src.styles)
+		.pipe(stage ? noop() : plumber({ errorHandler: onError }))
 		.pipe(!isProd ? sourcemaps.init() : noop())
 		.pipe(sass())
 		.pipe(postcss([
@@ -168,7 +169,7 @@ function styles() {
 			...(isProd ? [cssnano] : []),
 		]))
 		.pipe(!isProd ? sourcemaps.write('.') : noop())
-		.pipe(dest(paths.build.styles))
+		.pipe(dest(stage || paths.build.styles))
 		.pipe(browserSync.stream());
 }
 
@@ -240,6 +241,6 @@ export const build = series(
 	parallel(scripts, styles, copyFonts, copyImages, icons)
 );
 
-export { icons };
+export { icons, styles };
 
 export default dev;

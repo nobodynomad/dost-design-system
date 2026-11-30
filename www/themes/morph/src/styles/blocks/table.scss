@@ -22,6 +22,7 @@ table:not([class]),
 /––––––––––––––––––––––––------------ */
 th {
 	@include type.text-style("label");
+	color: get-token("color", "foreground", "neutral", 2);
 	background-color: get-token("color", "background", "neutral", 2, "rest");
 }
 

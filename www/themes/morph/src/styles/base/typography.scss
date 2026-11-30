@@ -7,6 +7,7 @@
         --type-#{$role}-leading: var(--type-#{$role}-leading-#{$viewport});
         --type-#{$role}-font: var(--type-#{$role}-weight) var(--type-#{$role}-size) / var(--type-#{$role}-leading) #{type.$font-base};
     }
+    --type-field-label-font: var(--type-body-weight) var(--type-label-size) / var(--type-label-leading) #{type.$font-base};
 }
 
 :root {
@@ -39,4 +40,6 @@
 @each $role, $style in type.$type-styles {
     .text-#{$role} { @include type.text-style($role); }
 }
+input:where(:not([type="button"], [type="submit"], [type="reset"], [type="image"])),
+textarea, select, select option, label, legend, ::placeholder { font-weight: var(--type-body-weight); }
 .text-numeric { font-variant-numeric: tabular-nums; }

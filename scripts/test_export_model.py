@@ -6,8 +6,15 @@ import unittest
 class StandaloneModelTest(unittest.TestCase):
     def test_shared_file_has_no_external_render_dependencies(self):
         root = Path(__file__).resolve().parents[1]
-        page = (root / "dost-model-standalone.html").read_text(encoding="utf-8")
-        source = (root / "dost-model.html").read_text(encoding="utf-8")
+        for name in ("dost-model", "dost-flatbed", "dost-bus", "dost-special"):
+            with self.subTest(name=name):
+                self.check_standalone(root, name)
+
+    def check_standalone(self, root, name):
+        page = (root / f"{name}-standalone.html").read_text(encoding="utf-8")
+        source = (root / f"{name}.html").read_text(encoding="utf-8")
+        self.assertNotIn('class="model-sections"', source)
+        self.assertNotIn('class="model-sections"', page)
         images = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', page)
         self.assertEqual(len(images), source.count("<img "))
         self.assertTrue(all(src.startswith("data:image/") for src in images))
@@ -20,3 +27,7 @@ class StandaloneModelTest(unittest.TestCase):
         for ref in re.findall(r'<use\b[^>]*href="([^"]+)"', page):
             self.assertTrue(ref.startswith("#") and ref[1:] in ids)
         self.assertIn('<form class="feedback__form" method="dialog">', page)
+        self.assertNotRegex(page, r'href="dost-(?:model|flatbed|bus|special|contacts|dealers|service|news|about)\.html"')
+        self.assertEqual(page.count('<a href="https://dostauto.uz/about/?lang=ru">О нас</a>'), 2)
+        self.assertEqual(page.count('<a href="https://dostauto.uz/service/?lang=ru">Сервис и гарантия</a>'), 2)
+        self.assertEqual(page.count('<a href="https://dostauto.uz/news/?lang=ru">Новости</a>'), 2)

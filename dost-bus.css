@@ -1,0 +1,19 @@
+.hero h1 { max-width: min(100%, 48rem); }
+.hero__subtitle { margin-top: 16px; }
+.specifications__item { padding: 24px; }
+.bus-overview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 40px; margin-top: 40px; }
+.bus-overview__visual { min-width: 0; }
+.bus-overview__visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.bus-overview__specs { display: grid; align-self: center; gap: 40px; }
+.bus-overview__specs > div { position: relative; min-width: 0; min-height: 40px; padding-left: 64px; }
+.bus-overview__specs .icon { --icon-size: 40px; --icon-color: var(--clr-foreground-accent); position: absolute; top: 0; left: 0; }
+.bus-overview__specs dt { font: var(--type-label-font); letter-spacing: var(--type-label-tracking); }
+.bus-overview__specs dd { margin-top: 6px; font: var(--type-body-small-font); letter-spacing: var(--type-body-small-tracking); }
+.bus-technical-visual { flex-direction: column; align-items: center; }
+.bus-technical-visual figcaption { margin-top: 24px; color: var(--clr-foreground-neutral-2); }
+@media (max-width: 760px) {
+  .bus-overview { grid-template-columns: 1fr; }
+  .bus-overview__visual img { aspect-ratio: 16 / 9; }
+  .bus-technical-visual .technical-diagram { width: calc(100% - 40px); }
+  .technical-table tbody th { width: 50%; }
+}

@@ -40,14 +40,15 @@
 	position: relative;
 	display: block;
 	inline-size: fit-content;
-	@include type.text-style("label");
+	font: var(--type-field-label-font);
+	letter-spacing: var(--type-label-tracking);
+	color: get-token("color", "foreground", "neutral", 2);
 
 	// Required
 	.form-control[data-required] &::after {
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-start: calc(100% + get-token("space", 050));
-		font-weight: get-token("font-weight", "normal");
 		color: get-token("color", "foreground", "danger");
 		content: "*";
 	}
@@ -58,7 +59,7 @@
 .form-control__hint {
 	display: block;
 	@include type.text-style("caption");
-	color: get-token("color", "foreground", "neutral", 3);
+	color: get-token("color", "foreground", "neutral", 2);
 
 	:is(.form-control__label, .form-control__legend) + & {
 		--form-control-item-space: 0;
@@ -81,39 +82,30 @@
 	gap: get-token("space", 050);
 	align-items: start;
 	@include type.text-style("caption");
-	color: get-token("color", "foreground", "neutral", 3);
+	color: get-token("color", "foreground", "neutral", 2);
 
-	// Success state
-	&[data-validation-status="success"] {
-		color: get-token("color", "foreground", "neutral", 3);
-	}
-
-	// Warning state
-	&[data-validation-status="warning"] {
-		color: get-token("color", "foreground", "neutral", 3);
-	}
-
-	// Error state
-	&[data-validation-status="error"] {
-		color: get-token("color", "foreground", "danger");
+	&[data-validation-status] {
+		padding: get-token("space", 050) get-token("space", 100);
+		border: get-token("border-width", "default") solid;
+		border-radius: get-token("border-radius", "sm");
 	}
 }
 
 .form-control__validation-icon {
 	--icon-size: #{get-token("icon-size", "sm")};
+}
 
-	// Success state
-	.form-control__validation[data-validation-status="success"] & {
-		--icon-color: #{get-token("color", "foreground", "success")};
+@each $state, $scale in ("success": "success", "warning": "attention", "error": "danger", "info": "info") {
+	:is(.form-control__validation, .input-text, .select, .textarea)[data-validation-status="#{$state}"] {
+		background-color: get-token("color", "background", $scale, 2, "rest");
+		border-color: get-token("color", "border", $scale, 2);
 	}
 
-	// Warning state
-	.form-control__validation[data-validation-status="warning"] & {
-		--icon-color: #{get-token("color", "foreground", "attention")};
-	}
+	.form-control__validation[data-validation-status="#{$state}"] {
+		color: get-token("color", "foreground", $scale);
 
-	// Error state
-	.form-control__validation[data-validation-status="error"] & {
-		--icon-color: #{get-token("color", "foreground", "danger")};
+		.form-control__validation-icon {
+			--icon-color: #{get-token("color", "foreground", "#{$scale}-icon")};
+		}
 	}
 }
